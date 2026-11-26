@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>ЕГЭ 2027 — интенсив</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Inter,"DejaVu Sans",sans-serif;font-size:7.55pt;line-height:1.22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{font-size:var(--fs,7.55pt);width:210mm;height:297mm;padding:6mm 6.5mm 5mm;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column;position:relative}
+.page:last-child{page-break-after:auto;break-after:auto}
+.rus{--c:#a8231a;--t:#fbecea}.mat{--c:#1a4fa0;--t:#e9f0fb}.phy{--c:#11683f;--t:#e6f4ec}.pln{--c:#5b3392;--t:#f0eaf8}
+.hdr{display:flex;align-items:stretch;gap:2.5mm;margin-bottom:2mm;border-bottom:1.6pt solid var(--c);padding-bottom:1.2mm}
+.tag{background:var(--c);color:#fff;font-weight:800;font-size:10pt;padding:1mm 2.5mm;border-radius:1.5mm;display:flex;align-items:center;letter-spacing:.3pt}
+.ttl{flex:1}.ttl b{font-size:12.5pt;display:block;line-height:1.1;color:var(--c)}.ttl span{font-size:7.3pt;display:block;color:#333}
+.pg{font-size:7pt;color:#333;text-align:right;align-self:flex-end}
+.cols{column-count:3;column-gap:3mm;flex:1;column-fill:balance}
+.cols2{column-count:2;column-gap:3.5mm;flex:1}
+.box{break-inside:avoid;border:.7pt solid var(--c);border-radius:1.6mm;margin:0 0 1.8mm;padding:0 1.6mm 1mm;background:#fff}
+.box>h3{margin:0 -1.6mm .8mm;padding:.5mm 1.6mm;background:var(--t);color:var(--c);font-size:1.1em;line-height:1.2;border-bottom:.7pt solid var(--c);border-radius:1.4mm 1.4mm 0 0}
+.box>h3 .n{display:inline-block;background:var(--c);color:#fff;border-radius:1mm;padding:0 1.1mm;margin-right:1mm;font-size:1em}
+.box.hot{border-width:1.5pt}.box.hot>h3{background:var(--c);color:#fff}.box.hot>h3 .n{background:#fff;color:var(--c)}
+p{margin:.35mm 0}ul{margin:.3mm 0;padding-left:3mm}li{margin:.25mm 0}
+.k{font-weight:700}.c{color:var(--c);font-weight:700}
+.ex{font-style:italic;color:#333}.ex::before{content:"➜ ";font-style:normal;color:var(--c);font-weight:700}
+.no{text-decoration:line-through;color:#555}
+.alg{background:#f3f3f3;border-left:1.6pt solid var(--c);padding:.5mm 1.2mm;margin:.6mm 0}
+table{border-collapse:collapse;width:100%}td,th{border:.5pt solid #888;padding:.35mm .8mm;vertical-align:top;text-align:left}
+th{background:var(--t);color:var(--c);font-weight:700}
+.ft td,.ft th{border:none;border-bottom:.4pt solid #ccc;padding:.3mm .6mm}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.05;margin:0 .3mm}
+.fr>span:first-child{border-bottom:.5pt solid currentColor;padding:0 .4mm}
+.ov{border-top:.5pt solid currentColor;padding-top:.15mm}
+sub,sup{font-size:.72em;line-height:0}
+.task{break-inside:avoid;margin:0 0 1.5mm;padding-bottom:1.1mm;border-bottom:.4pt dashed #999}
+.task .q{font-weight:700;color:var(--c)}
+.num{display:inline-block;min-width:5.2mm;text-align:center;background:var(--c);color:#fff;font-weight:800;border-radius:1mm;margin-right:1mm;padding:0 .6mm}
+.ans{display:inline-block;border:.6pt solid #333;min-width:16mm;height:3.6mm;vertical-align:-1mm;margin-left:1mm;border-radius:.5mm}
+.ans.w{min-width:30mm}
+.cb{display:inline-block;width:2.5mm;height:2.5mm;border:.7pt solid #222;border-radius:.4mm;vertical-align:-.4mm;margin-right:.8mm;background:#fff}
+.small{font-size:.9em}.tiny{font-size:.83em;color:#333}
+.keyb{border:1pt solid var(--c);border-radius:1.6mm;padding:1mm 1.6mm;background:#fafafa;font-size:.93em;line-height:1.25}
+.keyb b{color:var(--c)}
+.row{display:flex;gap:2.5mm}.row>*{flex:1}
+.ol{counter-reset:o;list-style:none;padding-left:0}.ol li{counter-increment:o}.ol li::before{content:counter(o) ") ";font-weight:700}
+.note{font-size:6.6pt;color:#333;border-top:.5pt solid #aaa;padding-top:.8mm;margin-top:auto}
+.day{break-inside:avoid;border:.9pt solid var(--c);border-radius:1.6mm;margin-bottom:1.6mm;padding:0 1.6mm 1mm}
+.day h3{margin:0 -1.6mm .8mm;padding:.6mm 1.6mm;background:var(--c);color:#fff;font-size:1.12em;border-radius:1.3mm 1.3mm 0 0;display:flex;justify-content:space-between}
+.day .b{display:flex;gap:1mm;margin:.5mm 0}.day .b>i{font-style:normal;font-weight:800;min-width:15mm;color:var(--c)}
+.grid td{height:5.2mm}.grid th{font-size:.9em;text-align:center}
+.pts td{padding:.25mm .8mm}
+svg{display:block}
+.p1{line-height:1.16}.p1 .box{margin-bottom:1.2mm;padding-bottom:.6mm}.p1 .box>h3{margin-bottom:.5mm}.p1 .cols{column-gap:2.5mm}.p1 .alg{margin:.4mm 0}
+.fig{float:right;margin:0 0 .5mm 1.5mm}
+.lead{font-size:.94em;margin:0 0 1.5mm;color:#222}
+</style></head><body>
+
+<!-- ============ СТР 1. РУССКИЙ ПЛАКАТ ============ -->
+<section class="page rus p1" style="--fs:6.95pt">
+<div class="hdr"><div class="tag">РУС</div><div class="ttl"><b>Русский язык: плакат первой части</b><span>Пунктуация 16–21 ★ задание 22 ★ орфография 9–15 ★ нормы 7–8 (словарик к №4–6 на стр. 4). Красным выделено «где ставим», зачёркнутым — типичная ошибка.</span></div><div class="pg">ЕГЭ-2027 · интенсив<br>стр. 1 / 10</div></div>
+<div class="cols">
+
+<div class="box hot"><h3><span class="n">16</span>Однородные члены и ССП</h3>
+<p><span class="c">Запятая СТАВИТСЯ:</span> перед <b>а, но, да (=но), однако, зато</b>; при повторяющихся <b>и…и, ни…ни, или…или, то…то, ли…ли</b>; перед 2-й частью двойных: <b>не только…, но и; как…, так и; если не…, то; не столько…, сколько</b>.</p>
+<p><span class="c">НЕ ставится:</span> одиночные <b>и, или, да (=и)</b> между однородными; фразеологизмы: <i>ни свет ни заря, ни жив ни мёртв, и смех и грех, ни то ни сё, ни рыба ни мясо, ни дать ни взять, ни с того ни с сего, и день и ночь</i>.</p>
+<p><b>ССП</b> [осн.], и [осн.]: запятая. <span class="c">Без запятой</span>, если у частей <b>общий второстепенный член</b>, общее придаточное, общее вводное слово, обе части назывные / вопросительные / побудительные / восклицательные.</p>
+<p class="ex">Солнце село, и зажглись звёзды. · Утром шёл дождь и дул ветер (общее «утром»).</p>
+<div class="alg"><b>Алгоритм:</b> 1) подчеркни основы. 2) Две основы + И → ищи общий член. 3) Одна основа → считай союзы при однородных. Ответ: номера предложений с <b>одной</b> запятой.</div>
+</div>
+
+<div class="box hot"><h3><span class="n">17</span>Обособленные члены</h3>
+<p><b>Причастный оборот</b> ПОСЛЕ определяемого слова → запятые: <i>Дорога, ведущая к лесу, …</i>. ДО слова → нет: <i>Ведущая к лесу дорога…</i> (исключение: при личном местоимении или со значением причины: <i>Уставшие, мы легли</i>).</p>
+<p><b>Деепричастный оборот и одиночное деепричастие</b> выделяются всегда. Не выделяются фразеологизмы: <i>сломя голову, спустя рукава, не покладая рук, затаив дыхание, разинув рот</i>.</p>
+<p><b>Приложение</b> при личном местоимении выделяется всегда: <i>Он, опытный врач, …</i></p>
+<p><b>И + оборот:</b> <i>…к реке, и, остановившись на берегу, мы…</i>: запятая и до, и после «и».</p>
+<div class="alg">Причастие: -ущ-, -ащ-, -вш-, -ем-, -им-, -нн-, -т-; деепричастие: -а, -я, -в, -вши. Найди границы оборота.</div>
+</div>
+
+<div class="box hot"><h3><span class="n">18</span>Вводные слова и обращения</h3>
+<p><span class="c">Выделяются:</span> конечно, безусловно, разумеется, наверное, кажется, видимо, вероятно, по-моему, к счастью, во-первых, итак, значит, например, следовательно, впрочем, кстати, словом, бывало, однако (в середине).</p>
+<p><span class="c">НЕ вводные, без запятых:</span> <b>вдруг, ведь, вот, вряд ли, едва ли, даже, именно, будто, как будто, якобы, всё-таки, лишь, почти, просто, исключительно, приблизительно, примерно, причём, тем не менее, буквально, неужели</b>.</p>
+<p><b>Тест:</b> убери слово. Если предложение не развалилось и смысл сохранился → вводное. <b>Обращение</b> выделяется всегда: <i>Друзья, …; Ты, Петя, …</i></p>
+</div>
+
+<div class="box hot"><h3><span class="n">19</span>Сложноподчинённое предложение</h3>
+<p>Придаточное <b>всегда</b> отделяется: <i>что, чтобы, если, когда, хотя, потому что, так как, который, где, как, ли</i>.</p>
+<p>Однородные придаточные с одиночным <b>и</b>: без запятой. <i>Я знаю, что ты прав и что он ошибся.</i></p>
+<p>Составной союз: <i>ушли, потому что стемнело</i> или <i>ушли потому, что…</i></p>
+<p>Без запятой: <i>делай как знаешь, неизвестно кто</i>.</p>
+</div>
+
+<div class="box hot"><h3><span class="n">20</span>Стык союзов, разные виды связи</h3>
+<p><b>что + если / когда / хотя</b>: запятая между ними <span class="c">ставится</span>, если дальше <b>нет</b> «то / так / но».</p>
+<p class="ex">Я знал, что, если пойдёт дождь, мы останемся.</p>
+<p class="ex">Я знал, что если пойдёт дождь, то мы останемся.</p>
+<div class="alg">Подчеркни все основы, раздели предложение на части; на <b>каждой</b> границе частей нужна запятая. Отдельно проверь стык союзов и общее придаточное.</div>
+</div>
+
+<div class="box"><h3><span class="n">21</span>Пунктуационный анализ</h3>
+<p><b>Тире</b>: подлежащее и сказуемое выражены сущ. или инф. (<i>Москва — столица</i>); после однородных перед обобщающим словом; БСП: время / условие, следствие, противопоставление.</p>
+<p><b>Двоеточие</b>: после обобщающего слова; БСП: причина (= потому что), пояснение (= а именно), дополнение (= что).</p>
+<div class="alg">Подпиши правило у <b>каждого</b> знака → найди одинаковые.</div>
+</div>
+
+<div class="box hot" style="--t:#fff3d6"><h3><span class="n">22</span>Средства выразительности. Главное</h3>
+<p class="small">Формат 2025–26: даны 5 фрагментов А–Д и 9 терминов; <b>ответ из 5 цифр</b> по порядку А–Д, без пробелов. Сверь формат с демоверсией ФИПИ 2027.</p>
+<p class="c" style="margin-top:.6mm">ТРОПЫ: переносное значение</p><p class="small">
+<b>Эпитет</b> — образное определение: <i>золотая осень, седой туман</i>; 
+<b>Метафора</b> — скрытое сравнение: <i>горит восток зарёю; вулкан идей</i>; 
+<b>Олицетворение</b> — неживое действует как живое: <i>ветер воет, спит земля</i>; 
+<b>Сравнение</b> — <b>как, будто, словно, точно, похож</b>; твор. п. (<i>мчится стрелой</i>); 
+<b>Гипербола</b> — преувеличение: <i>в сто сорок солнц закат пылал</i>; 
+<b>Литота</b> — преуменьшение: <i>мужичок с ноготок</i>; 
+<b>Метонимия</b> — замена по смежности: <i>я три тарелки съел; читал Пушкина; зал аплодировал</i>; 
+<b>Синекдоха</b> — часть вместо целого, ед. ч. вместо мн.: <i>…как ликовал француз</i>; 
+<b>Перифраз(а)</b> — описание вместо названия: <i>царь зверей, северная столица</i>; 
+<b>Оксюморон</b> — несочетаемое: <i>горячий снег, звонкая тишина</i>; 
+<b>Ирония</b> — смысл наоборот: <i>Отколе, умная, бредёшь ты, голова?</i></p><p class="c" style="margin-top:.6mm">ФИГУРЫ: построение фразы</p><p class="small">
+<b>Анафора</b> — повтор в <b>начале</b>: <i>Клянусь я первым днём творенья, / Клянусь его последним днём</i>; 
+<b>Эпифора</b> — повтор в <b>конце</b> соседних фраз; 
+<b>Антитеза</b> — противопоставление: <i>Волна и камень, / Стихи и проза, лёд и пламень</i>; 
+<b>Градация</b> — нарастание: <i>Не жалею, не зову, не плачу</i>; 
+<b>Инверсия</b> — обратный порядок: <i>Белеет парус одинокой</i>; 
+<b>Рит. вопрос</b> — не ждёт ответа: <i>Куда ты скачешь, гордый конь?</i>; 
+<b>Парцелляция</b> — одна мысль разбита точками: <i>Мы шли. Молча. Не оглядываясь.</i>; 
+<b>Параллелизм</b> — одинаковое построение: <i>В синем небе звёзды блещут, / В синем море волны хлещут</i>; 
+<b>Эллипсис</b> — пропуск слова: <i>Мы сёла — в пепел, грады — в прах</i>; 
+<b>Ещё</b> — многосоюзие (и… и… и…), бессоюзие, ряды однородных, умолчание (…), вопросно-ответная форма, лексический повтор</p><p class="c" style="margin-top:.6mm">ЛЕКСИКА</p><p class="small">
+синонимы и антонимы (в т.ч. контекстные), фразеологизм (<i>бить баклуши</i>), архаизмы, диалектизмы, разговорная и книжная лексика
+</p>
+<div class="alg"><b>Алгоритм 22:</b> 1) сначала <b>маркеры</b>: <i>как/словно</i> → сравнение; «?» → рит. вопрос; повтор в начале → анафора; противоположности → антитеза; точки внутри одной мысли → парцелляция. 2) Потом <b>смысл</b>: переносное прилагательное → эпитет; «живой» глагол у неживого → олицетворение; количество → гипербола / литота. 3) Остаток определи исключением. Во фрагменте бывает несколько средств: бери то, что <b>есть в списке</b>.</div>
+</div>
+
+<div class="box"><h3><span class="n">9</span>Корни</h3>
+<p>Проверяемые: ударение (<i>г<b>о</b>ра — г<b>о</b>ры</i>). <b>Чередования:</b></p>
+<p><b>лаг/лож</b>: перед г — а (<i>предлагать / предложить</i>) · <b>раст/ращ/рос</b>: ст, щ — а; с — о (<i>растение, вырос</i>; искл. <i>росток, отрасль, ростовщик</i>) · <b>гар/гор, зар/зор, клан/клон, твар/твор</b>: без ударения <b>гор, зар, клон, твор</b> (искл. <i>выгарки, изгарь, пригарь, зоревать, утварь</i>) · <b>кас/кос</b>: кас + <b>а</b> · <b>бер/бир, мер/мир, тер/тир, пер/пир, дер/дир, жег/жиг, стел/стил, блест/блист, чет/чит</b>: <b>и</b>, если дальше суффикс <b>-а-</b> (<i>собирать — соберу</i>; искл. <i>сочетать</i>) · <b>плав/плов</b>: а (искл. <i>пловец, пловчиха, плывун</i>) · <b>равн</b> (одинаковый) / <b>ровн</b> (гладкий); искл. <i>равнина, ровесник, поровну, уровень</i> · <b>мак</b> (окунать) / <b>моч</b> (пропускать жидкость).</p>
+</div>
+
+<div class="box"><h3><span class="n">10</span>Приставки</h3>
+<p><b>з/с</b>: перед глухим — с (<i>бесполезный, рассказ</i>). <b>пре</b> = очень, пере- (<i>прекрасный, преградить</i>); <b>при</b> = приближение, присоединение, близость, неполнота (<i>приехать, пришить, пригород, приоткрыть</i>). Пары: <i>пребывать / прибывать, предать / придать, преемник / приёмник</i>.</p>
+<p><b>Ы</b> после приставки на согласный: <i>сыграть, подытожить</i>; но <b>И</b> после <i>меж-, сверх-</i> и иноязычных: <i>сверхинтересный, контригра</i>. <b>Ъ</b> перед е, ё, ю, я: <i>подъезд, межъярусный</i>.</p>
+</div>
+
+<div class="box"><h3><span class="n">11</span>Суффиксы</h3>
+<p><b>-ик</b> (гласная не выпадает: <i>ключик — ключика</i>) / <b>-ек</b> (выпадает: <i>замочек — замочка</i>). <b>-ец</b> м. р. / <b>-иц</b> ж. р. <b>-чив-, -лив-</b>: всегда и. <b>-ова-/-ева-</b>, если 1 л. на -ую/-юю (<i>рисую → рисовать</i>); <b>-ыва-/-ива-</b>, если -ываю/-иваю (<i>рассказываю</i>). Прил.: <b>-ив-</b> под ударением, <b>-ев-</b> без (<i>правдивый, ситцевый</i>).</p>
+</div>
+
+<div class="box"><h3><span class="n">12</span>Глаголы и причастия</h3>
+<p><b>II спряжение</b>: все на <b>-ить</b> (кроме <i>брить, стелить</i>) + <i>гнать, держать, дышать, слышать, смотреть, видеть, ненавидеть, терпеть, обидеть, вертеть, зависеть</i>. Окончания: II: -ишь, -ит, -им, -ат/-ят; прич. <b>-ащ/-ящ, -им</b>. I: -ешь, -ет, -ем, -ут/-ют; прич. <b>-ущ/-ющ, -ем</b>.</p>
+<p>Перед <b>-вш-, -л-</b> сохраняй гласную инфинитива (<i>клеить → клеивший</i>). <b>-ать/-ять → -анн/-янн</b> (<i>посеянный</i>); <b>-ить/-еть → -енн</b> (<i>увиденный</i>). Приставку отбрасывай: <i>выгонишь ← гнать</i>.</p>
+</div>
+
+<div class="box"><h3><span class="n">13</span>НЕ</h3>
+<p><span class="c">Слитно:</span> без НЕ не употребляется (<i>невзгоды, негодуя</i>); можно заменить синонимом без НЕ (<i>небольшой = маленький</i>); полное причастие без зависимых (<i>непрочитанная книга</i>).</p>
+<p><span class="c">Раздельно:</span> глаголы и деепричастия (<i>не зная</i>); причастие с зависимым (<i>не прочитанная мной</i>); краткое причастие; противопоставление с «а»; <i>далеко не, вовсе не, отнюдь не, ничуть не</i>; числительные.</p>
+</div>
+
+<div class="box"><h3><span class="n">14</span>Слитно / раздельно / дефис</h3>
+<p><b>тоже, также</b> (= и), <b>зато</b> (= но), <b>чтобы</b> (= для того чтобы), <b>итак</b> (= следовательно), <b>поэтому, оттого</b>, <i>навстречу (нам), вследствие, в течение, насчёт</i>. Раздельно: <i>то же самое, за то что, что бы ни, и так</i>.</p>
+<p>Дефис: <b>кое-, -то, -либо, -нибудь, -таки</b> (но <i>кое с кем</i>); <b>по-</b> + -ому/-ему/-ски/-ьи (<i>по-новому, по-лисьи</i>); <i>во-первых</i>; <b>пол-</b> + гласная / л / заглавная (<i>пол-лимона, пол-Москвы</i>), иначе слитно (<i>полметра</i>).</p>
+</div>
+
+<div class="box"><h3><span class="n">15</span>Н / НН</h3>
+<p>Прилагательные: <b>-онн-, -енн-</b> → НН (<i>соломенный</i>; искл. <i>ветреный</i>); <b>-ан-, -ян-, -ин-</b> → Н (<i>кожаный</i>; искл. <i>стеклянный, оловянный, деревянный</i>).</p>
+<p>Причастие → <b>НН</b>, если есть приставка (не НЕ), зависимое слово, <b>-ова-/-ева-</b> или совершенный вид (<i>решённый, маринованный</i>; но <i>кованый, жёваный</i>). Иначе Н: <i>жареный, вязаный</i>. Всегда НН: <i>желанный, медленный, нечаянный, невиданный, неслыханный, священный, чеканный, жеманный</i>.</p>
+<p>Краткое причастие — Н (<i>статья написана</i>); краткое прилагательное — как в полной форме (<i>она воспитанна</i>).</p>
+</div>
+
+<div class="box"><h3><span class="n">7</span>Формы слов</h3>
+<p>Р. п. мн. ч.: <b>-ов</b>: апельсинов, помидоров, носков, баклажанов. <b>Без окончания</b>: сапог, чулок, ботинок, туфель, полотенец, блюдец, яблок, мест, грузин, солдат, партизан. <b>Числительные:</b> обоих братьев / <b>обеих</b> сестёр, <b>обеими</b> руками; <b>полутора</b> тысяч; в <b>двухстах</b>, пятьюстами. <b>Повелит. накл.:</b> ляг, лягте, положи, поезжай (<span class="no">ехай, ложи</span>). <span class="no">более красивее</span>, <span class="no">ихний</span>, <span class="no">по приезду</span> → <b>по приезде</b>. <span class="tiny">2027: по обзорам демоверсии, в №7 возможны ошибки разных видов; сверь с ФИПИ.</span></p>
+</div>
+
+<div class="box"><h3><span class="n">8</span>Синтаксические нормы: 9 типов ошибок</h3>
+<p>1) <b>приложение-название</b>: <i>в журнале «Огонёк»</i>, а не <span class="no">в журнале «Огоньке»</span>; 2) <b>деепричастный оборот</b>: действие должно относиться к подлежащему (<span class="no">Подъезжая к станции, у меня слетела шляпа</span>); 3) <b>причастный оборот</b>: определяемое слово не внутри оборота, согласование; 4) <b>однородные</b>: <span class="no">люблю и восхищаюсь музыкой</span>; 5) <b>СПП</b>: <span class="no">те, кто пришли</span>, лишние «то», «что»; 6) <b>косвенная речь</b>: сказал, что <b>он</b> придёт; 7) <b>благодаря, согласно, вопреки + дательный</b>: <i>согласно приказу</i>; 8) <b>управление</b>: <i>оплатить проезд, уверенность в победе</i>; 9) <b>подлежащее и сказуемое</b>: <i>все, кто пришёл</i>.</p>
+<p class="small"><b>Тактика:</b> сначала найди «маркеры» (деепричастие, кавычки, предлог), остальное — исключением.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ============ СТР 2. МАТЕМАТИКА ПЛАКАТ ============ -->
+<section class="page mat" style="--fs:8.7pt">
+<div class="hdr"><div class="tag">МАТ</div><div class="ttl"><b>Профильная математика: плакат формул</b><span>Часть 1 (№1–12) — основа балла. Цель после 52 баллов: №1–12 без потерь + №13, 15, 16. ОДЗ проверяй всегда.</span></div><div class="pg">ЕГЭ-2027 · интенсив<br>стр. 2 / 10</div></div>
+<div class="cols">
+
+<div class="box"><h3><span class="n">А</span>Алгебра</h3>
+<p>(a ± b)² = a² ± 2ab + b² · a² − b² = (a − b)(a + b)</p>
+<p>(a ± b)³ = a³ ± 3a²b + 3ab² ± b³ · a³ ± b³ = (a ± b)(a² ∓ ab + b²)</p>
+<p><b>ax² + bx + c = 0:</b> D = b² − 4ac, x = <span class="fr"><span>−b ± √D</span><span>2a</span></span>; Виет: x₁ + x₂ = −<span class="fr"><span>b</span><span>a</span></span>, x₁x₂ = <span class="fr"><span>c</span><span>a</span></span>; ax² + bx + c = a(x − x₁)(x − x₂); вершина x₀ = −<span class="fr"><span>b</span><span>2a</span></span></p>
+<p><b>Степени:</b> a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup>; a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>; (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>; a<sup>−n</sup> = 1/a<sup>n</sup>; a<sup>m/n</sup> = <sup>n</sup>√a<sup>m</sup>; a⁰ = 1</p>
+<p><b>Корни:</b> √(ab) = √a·√b; √(a²) = |a|; (√a)² = a при a ≥ 0</p>
+<p class="ex">√50 − √18 = 5√2 − 3√2 = 2√2</p>
+</div>
+
+<div class="box"><h3><span class="n">Л</span>Логарифмы</h3>
+<p>log<sub>a</sub>b = c ⇔ a<sup>c</sup> = b (a > 0, a ≠ 1, b > 0)</p>
+<p>a<sup>log<sub>a</sub>b</sup> = b · log<sub>a</sub>(bc) = log<sub>a</sub>b + log<sub>a</sub>c · log<sub>a</sub>(b/c) = log<sub>a</sub>b − log<sub>a</sub>c</p>
+<p>log<sub>a</sub>b<sup>n</sup> = n·log<sub>a</sub>b · log<sub>a<sup>k</sup></sub>b = <span class="fr"><span>1</span><span>k</span></span>log<sub>a</sub>b · log<sub>a</sub>b = <span class="fr"><span>log<sub>c</sub>b</span><span>log<sub>c</sub>a</span></span> · log<sub>a</sub>a = 1, log<sub>a</sub>1 = 0</p>
+<p class="ex">log₂(x + 3) = 4 ⇒ x + 3 = 16 ⇒ x = 13</p>
+<p><b>ОДЗ:</b> знаменатель ≠ 0; под корнем чётной степени ≥ 0; под логарифмом > 0; основание > 0 и ≠ 1.</p>
+<p><b>Неравенства:</b> a<sup>f</sup> > a<sup>g</sup>, log<sub>a</sub>f > log<sub>a</sub>g: при a > 1 знак сохраняется, при 0 < a < 1 меняется.</p>
+</div>
+
+<div class="box"><h3><span class="n">П</span>Прогрессии, проценты, текстовые</h3>
+<p>Арифм.: a<sub>n</sub> = a₁ + d(n − 1), S<sub>n</sub> = <span class="fr"><span>(a₁ + a<sub>n</sub>)·n</span><span>2</span></span> · Геом.: b<sub>n</sub> = b₁q<sup>n−1</sup>, S<sub>n</sub> = <span class="fr"><span>b₁(q<sup>n</sup> − 1)</span><span>q − 1</span></span></p>
+<p>p % от A = A·<span class="fr"><span>p</span><span>100</span></span>; рост на p %: ×(1 + <span class="fr"><span>p</span><span>100</span></span>); n раз: ×(1 + <span class="fr"><span>p</span><span>100</span></span>)<sup>n</sup></p>
+<p><b>Движение:</b> S = vt; по течению v + u, против v − u; навстречу: скорости складываются. <b>Работа:</b> A = Pt, производительности складываются. <b>Смеси:</b> вещество = концентрация × масса.</p>
+<p class="ex">Две трубы: 6 ч и 3 ч ⇒ 1/6 + 1/3 = 1/2 ⇒ вместе 2 ч</p>
+<p><b>Кредит (№16):</b> долг ×(1 + r) каждый год, потом минус платёж. Для 2 равных платежей x: (S(1+r) − x)(1+r) − x = 0.</p>
+</div>
+
+<div class="box hot"><h3><span class="n">Т</span>Тригонометрия</h3>
+<table class="small" style="text-align:center"><tr><th>α</th><th>0</th><th>π/6 (30°)</th><th>π/4 (45°)</th><th>π/3 (60°)</th><th>π/2</th><th>π</th></tr>
+<tr><td class="k">sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td></tr>
+<tr><td class="k">cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td></tr>
+<tr><td class="k">tg</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>—</td><td>0</td></tr></table>
+<p>sin²α + cos²α = 1 · tg α = sin α / cos α · tg α·ctg α = 1 · 1 + tg²α = 1/cos²α · 1 + ctg²α = 1/sin²α</p>
+<p>sin 2α = 2 sin α cos α · cos 2α = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α</p>
+<p>sin(α ± β) = sin α cos β ± cos α sin β · cos(α ± β) = cos α cos β ∓ sin α sin β</p>
+<p><b>Приведение:</b> π/2, 3π/2 → функция меняется (sin ↔ cos); π, 2π → не меняется. Знак берётся по <b>исходной</b> функции в четверти (α считай острым). <i>cos(π − α) = −cos α; sin(π/2 + α) = cos α</i>.</p>
+<p><b>Уравнения:</b> sin x = a → x = (−1)<sup>n</sup>arcsin a + πn; cos x = a → x = ±arccos a + 2πn; tg x = a → x = arctg a + πn.</p>
+<p><b>Частные:</b> sin x = 0 → πn; sin x = ±1 → ±π/2 + 2πn; cos x = 0 → π/2 + πn; cos x = 1 → 2πn; cos x = −1 → π + 2πn.</p>
+<p>180° = π; α<sub>рад</sub> = α°·π/180. Отбор корней (№13б): единичная окружность или двойное неравенство.</p>
+</div>
+
+<div class="box hot"><h3><span class="n">f′</span>Производная</h3>
+<table class="ft small"><tr><td>C′ = 0</td><td>(x<sup>n</sup>)′ = nx<sup>n−1</sup></td><td>(√x)′ = <span class="fr"><span>1</span><span>2√x</span></span></td></tr>
+<tr><td>(1/x)′ = −1/x²</td><td>(e<sup>x</sup>)′ = e<sup>x</sup></td><td>(a<sup>x</sup>)′ = a<sup>x</sup>ln a</td></tr>
+<tr><td>(ln x)′ = 1/x</td><td>(sin x)′ = cos x</td><td>(cos x)′ = −sin x</td></tr>
+<tr><td colspan="2">(tg x)′ = 1/cos²x</td><td>(log<sub>a</sub>x)′ = <span class="fr"><span>1</span><span>x ln a</span></span></td></tr></table>
+<p>(uv)′ = u′v + uv′ · (u/v)′ = <span class="fr"><span>u′v − uv′</span><span>v²</span></span> · (f(kx + b))′ = k·f′(kx + b)</p>
+<p><b>Смысл:</b> f′(x₀) = k касательной = tg α (угла с Ox). Касательная: y = f(x₀) + f′(x₀)(x − x₀). Скорость v = x′(t), ускорение a = v′(t).</p>
+<p>f′ > 0 — возрастает, f′ < 0 — убывает. Знак f′ меняется с + на − → <b>максимум</b>; с − на + → <b>минимум</b>.</p>
+<div class="alg"><b>№12 (наиб./наим. на [a; b]):</b> f′ = 0 → берёшь корни внутри [a; b] → считаешь f в них и на концах → выбираешь. Точка экстремума — это x, а не значение f.</div>
+<p><b>По графику (№8):</b> на графике f′: где f′ = 0 и меняет знак — экстремумы f; на графике f: k касательной = Δy/Δx по клеткам.</p>
+<p class="ex">y = x³ − 3x + 4 на [0; 2]: y′ = 0 ⇒ x = 1; y(0) = 4, y(1) = 2, y(2) = 6 ⇒ min = 2</p>
+</div>
+
+<div class="box"><h3><span class="n">∫</span>Первообразная и интеграл</h3>
+<p>∫x<sup>n</sup>dx = <span class="fr"><span>x<sup>n+1</sup></span><span>n + 1</span></span> + C · ∫<span class="fr"><span>dx</span><span>x</span></span> = ln|x| + C · ∫e<sup>x</sup>dx = e<sup>x</sup> + C · ∫sin x dx = −cos x + C · ∫cos x dx = sin x + C</p>
+<p><b>F′(x) = f(x).</b> Ньютон–Лейбниц: ∫<sub>a</sub><sup>b</sup> f dx = F(b) − F(a) = площадь под графиком (при f ≥ 0).</p>
+<p class="ex">Площадь под y = x² на [0; 3]: x³/3 |₀³ = 9</p>
+</div>
+
+<div class="box hot"><h3><span class="n">P</span>Вероятность (№4, №5)</h3>
+<p>P(A) = <span class="fr"><span>m</span><span>n</span></span> (благоприятные / все) · P(Ā) = 1 − P(A)</p>
+<p>Несовместные: P(A + B) = P(A) + P(B). Любые: P(A ∪ B) = P(A) + P(B) − P(AB).</p>
+<p>Независимые: P(AB) = P(A)·P(B). <b>«Хотя бы один»</b> = 1 − P(ни одного).</p>
+<p>Полная вероятность: P(A) = P(H₁)P(A|H₁) + P(H₂)P(A|H₂)</p>
+<p>Бернулли: P<sub>n</sub>(k) = C<sub>n</sub><sup>k</sup>p<sup>k</sup>q<sup>n−k</sup>, C<sub>n</sub><sup>k</sup> = <span class="fr"><span>n!</span><span>k!(n − k)!</span></span>. Условная: P(A|B) = P(AB)/P(B).</p>
+<p class="ex">2 монеты, хотя бы один орёл: 1 − 1/4 = 0,75 · кубик ×2, сумма 8: 5/36</p>
+</div>
+
+<div class="box"><h3><span class="n">△</span>Планиметрия</h3>
+<p><b>Треугольник:</b> S = ½ah = ½ab·sin C = pr = <span class="fr"><span>abc</span><span>4R</span></span> = √(p(p−a)(p−b)(p−c)), где p — полупериметр</p>
+<p>Т. косинусов: c² = a² + b² − 2ab·cos C · Т. синусов: <span class="fr"><span>a</span><span>sin A</span></span> = 2R</p>
+<p><b>Прямоугольный:</b> a² + b² = c²; sin = противолежащий / гипотенуза; cos = прилежащий / гипотенуза; tg = противолежащий / прилежащий; R = c/2 (медиана к гипотенузе); r = (a + b − c)/2</p>
+<p><b>Правильный:</b> h = <span class="fr"><span>a√3</span><span>2</span></span>, S = <span class="fr"><span>a²√3</span><span>4</span></span>, R = <span class="fr"><span>a√3</span><span>3</span></span>, r = <span class="fr"><span>a√3</span><span>6</span></span></p>
+<p>Медианы делятся 2 : 1 от вершины; биссектриса делит сторону пропорционально прилежащим сторонам; средняя линия = ½ стороны. Подобие: площади ×k², объёмы ×k³.</p>
+<p><b>4-угольники:</b> параллелограмм S = ah = ab·sin α; ромб S = d₁d₂/2; трапеция S = <span class="fr"><span>a + b</span><span>2</span></span>h, средняя линия (a + b)/2; вписанный: ∠A + ∠C = 180°; описанный: a + c = b + d.</p>
+<p><b>Окружность:</b> C = 2πR, S = πR²; дуга l = πRα/180; сектор πR²α/360. Вписанный угол = ½ центрального (= ½ дуги); на диаметр опирается 90°; касательная ⟂ радиусу; отрезки касательных из одной точки равны.</p>
+<p class="ex">Центральный угол на 36° больше вписанного ⇒ 2x = x + 36 ⇒ x = 36°</p>
+</div>
+
+<div class="box"><h3><span class="n">⬚</span>Стереометрия и векторы</h3>
+<table class="ft small"><tr><td>Призма, параллелепипед</td><td>V = S<sub>осн</sub>·h; d² = a² + b² + c²</td></tr>
+<tr><td>Пирамида</td><td>V = ⅓S<sub>осн</sub>·h</td></tr>
+<tr><td>Цилиндр</td><td>V = πR²h; S<sub>бок</sub> = 2πRh</td></tr>
+<tr><td>Конус</td><td>V = ⅓πR²h; S<sub>бок</sub> = πRl</td></tr>
+<tr><td>Шар</td><td>V = <span class="fr"><span>4</span><span>3</span></span>πR³; S = 4πR²</td></tr>
+<tr><td>Куб</td><td>V = a³; S = 6a²; d = a√3</td></tr></table>
+<p><b>Векторы:</b> AB = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>); |a| = √(x² + y²); a·b = x₁x₂ + y₁y₂ = |a||b|cos φ; a ⟂ b ⇔ a·b = 0; середина отрезка = полусумма координат.</p>
+<p class="ex">a(3; −4) ⇒ |a| = 5; a·b при b(1; 2): 3 − 8 = −5</p>
+</div>
+
+</div>
+</section>
+
+<!-- ============ СТР 3. ФИЗИКА ПЛАКАТ ============ -->
+<section class="page phy" style="--fs:9.4pt">
+<div class="hdr"><div class="tag">ФИЗ</div><div class="ttl"><b>Физика: все разделы, формулы, обозначения, единицы</b><span>Формат: [формула] · <i>обозначения</i> · единицы СИ. Перед расчётом переведи всё в СИ (см → м, мкКл → 10⁻⁶ Кл, °C → К).</span></div><div class="pg">ЕГЭ-2027 · интенсив<br>стр. 3 / 10</div></div>
+<div class="cols">
+
+<div class="box"><h3><span class="n">1</span>Кинематика</h3>
+<p>v = s/t · <b>равноускоренное:</b> v = v₀ + at; x = x₀ + v₀t + <span class="fr"><span>at²</span><span>2</span></span>; s = <span class="fr"><span>v² − v₀²</span><span>2a</span></span>; s = <span class="fr"><span>v₀ + v</span><span>2</span></span>t</p>
+<p>Свободное падение: g ≈ 10 м/с², h = gt²/2, v = √(2gh). Брошено горизонтально: x = v₀t, y = gt²/2.</p>
+<p><b>По окружности:</b> v = <span class="fr"><span>2πR</span><span>T</span></span> = ωR; a<sub>ц</sub> = <span class="fr"><span>v²</span><span>R</span></span> = ω²R; ν = 1/T</p>
+<p class="tiny"><i>s</i> — путь, м; <i>v</i> — м/с; <i>a</i> — м/с²; <i>T</i> — период, с; <i>ν</i> — частота, Гц; <i>ω</i> — рад/с</p>
+<p class="ex">h = 45 м ⇒ t = √(2h/g) = 3 с</p>
+</div>
+
+<div class="box"><h3><span class="n">2</span>Динамика</h3>
+<p>F = ma (II закон) · F₁₂ = −F₂₁ (III) · F<sub>тяж</sub> = mg · F<sub>упр</sub> = kx (Гук) · F<sub>тр</sub> = μN</p>
+<p>F = G<span class="fr"><span>m₁m₂</span><span>r²</span></span> · вес в лифте: P = m(g ± a) (+ ускорение вверх) · 1-я космическая v = √(gR) = √(GM/R)</p>
+<p class="tiny"><i>F</i> — Н = кг·м/с²; <i>k</i> — жёсткость, Н/м; <i>μ</i> — коэф. трения (без ед.); <i>N</i> — сила реакции, Н</p>
+<p class="ex">m = 1000 кг, 0 → 20 м/с за 10 с ⇒ a = 2, F = 2000 Н</p>
+</div>
+
+<div class="box hot"><h3><span class="n">3</span>Законы сохранения</h3>
+<p>p = mv · FΔt = Δp · Σp = const (замкнутая система)</p>
+<p>E<sub>к</sub> = <span class="fr"><span>mv²</span><span>2</span></span> · E<sub>п</sub> = mgh · E<sub>п упр</sub> = <span class="fr"><span>kx²</span><span>2</span></span> · A = Fs·cos α · N = A/t = Fv · η = A<sub>пол</sub>/A<sub>зат</sub>·100 %</p>
+<p>Без трения: E<sub>к</sub> + E<sub>п</sub> = const; с трением: ΔE = A<sub>тр</sub>.</p>
+<p class="tiny"><i>p</i> — кг·м/с; <i>E, A</i> — Дж = Н·м; <i>N</i> — мощность, Вт = Дж/с</p>
+<p class="ex">Неупругий удар: 2·3 + 1·0 = 3v ⇒ v = 2 м/с</p>
+</div>
+
+<div class="box"><h3><span class="n">4</span>Статика и гидростатика</h3>
+<p>M = Fd (момент, Н·м) · равновесие: ΣF = 0, ΣM = 0 · рычаг F₁d₁ = F₂d₂</p>
+<p>ρ = m/V · p = F/S · p = ρgh · F<sub>А</sub> = ρ<sub>ж</sub>gV<sub>погр</sub> · плавание: F<sub>А</sub> = mg</p>
+<p class="tiny"><i>p</i> — Па = Н/м²; <i>ρ</i> — кг/м³ (вода 1000)</p>
+</div>
+
+<div class="box"><h3><span class="n">5</span>Колебания и волны</h3>
+<p>Пружинный: T = 2π√(m/k) · математический: T = 2π√(l/g) · x = A·cos(ωt + φ₀) · ω = 2π/T = 2πν · λ = vT = v/ν · E = kA²/2</p>
+<p class="ex">l = 2,5 м ⇒ T = 2π√0,25 = π ≈ 3,14 с</p>
+</div>
+
+<div class="box hot"><h3><span class="n">6</span>МКТ и газовые законы</h3>
+<p>ν = m/M = N/N<sub>A</sub> · n = N/V · p = ⅓m₀nv̄² · p = nkT · Ē = <span class="fr"><span>3</span><span>2</span></span>kT</p>
+<p><b>pV = νRT = <span class="fr"><span>m</span><span>M</span></span>RT</b> (Менделеев–Клапейрон) · T(K) = t(°C) + 273</p>
+<p>T = const: pV = const · p = const: V/T = const · V = const: p/T = const</p>
+<p>Влажность: φ = p/p<sub>нас</sub>·100 %</p>
+<p class="tiny"><i>ν</i> — количество вещества, моль; <i>M</i> — молярная масса, кг/моль; <i>n</i> — концентрация, м⁻³</p>
+</div>
+
+<div class="box hot"><h3><span class="n">7</span>Термодинамика</h3>
+<p>Q = cmΔt · Q = λm (плавление) · Q = Lm (парообразование) · Q = qm (сгорание)</p>
+<p>U = <span class="fr"><span>3</span><span>2</span></span>νRT (одноатомный газ) · A<sub>газа</sub> = pΔV · <b>Q = ΔU + A</b> (I закон)</p>
+<p>η = <span class="fr"><span>Q₁ − Q₂</span><span>Q₁</span></span> = <span class="fr"><span>A</span><span>Q₁</span></span> · η<sub>max</sub> = <span class="fr"><span>T₁ − T₂</span><span>T₁</span></span> (Карно)</p>
+<p class="tiny"><i>c</i> — Дж/(кг·К); <i>λ, L, q</i> — Дж/кг</p>
+<p class="ex">T₁ = 500 К, T₂ = 300 К ⇒ η<sub>max</sub> = 40 %</p>
+</div>
+
+<div class="box hot"><h3><span class="n">8</span>Электростатика</h3>
+<p>F = k<span class="fr"><span>|q₁q₂|</span><span>r²</span></span> (Кулон), k = 9·10⁹ Н·м²/Кл² · E = F/q · E = kq/r² · φ = kq/r</p>
+<p>U = Ed · A = qU · C = q/U · C = <span class="fr"><span>εε₀S</span><span>d</span></span> · W = <span class="fr"><span>CU²</span><span>2</span></span> = <span class="fr"><span>q²</span><span>2C</span></span></p>
+<p class="tiny"><i>q</i> — Кл; <i>E</i> — В/м = Н/Кл; <i>φ, U</i> — В; <i>C</i> — Ф = Кл/В</p>
+</div>
+
+<div class="box hot"><h3><span class="n">9</span>Постоянный ток</h3>
+<p>I = q/t · <b>I = U/R</b> · R = ρl/S · <b>I = ℰ/(R + r)</b> (полная цепь)</p>
+<p>Последовательно: R = R₁ + R₂, I одинаков · параллельно: 1/R = 1/R₁ + 1/R₂, U одинаково</p>
+<p>A = UIt · P = UI = I²R = U²/R · Q = I²Rt (Джоуль–Ленц)</p>
+<p class="tiny"><i>I</i> — А; <i>R</i> — Ом = В/А; <i>ρ</i> — Ом·м; <i>ℰ</i> — ЭДС, В; <i>r</i> — внутреннее сопротивление</p>
+<p class="ex">4 Ом ∥ 6 Ом = 2,4 Ом; при 12 В ток I = 5 А</p>
+</div>
+
+<div class="box"><h3><span class="n">10</span>Магнетизм и индукция</h3>
+<p>F<sub>А</sub> = IBl·sin α (правило левой руки) · F<sub>Л</sub> = |q|vB·sin α · радиус в поле: R = <span class="fr"><span>mv</span><span>|q|B</span></span></p>
+<p>Φ = BS·cos α · ℰ<sub>i</sub> = −ΔΦ/Δt · в движущемся проводнике ℰ = Bvl·sin α · самоиндукция: ℰ = −LΔI/Δt · Φ = LI · W = LI²/2</p>
+<p class="tiny"><i>B</i> — Тл = Н/(А·м); <i>Φ</i> — Вб = Тл·м²; <i>L</i> — Гн = Вб/А</p>
+</div>
+
+<div class="box"><h3><span class="n">11</span>Электромагнитные колебания</h3>
+<p>T = 2π√(LC) (Томсон) · c = λν · <span class="fr"><span>q²</span><span>2C</span></span> + <span class="fr"><span>LI²</span><span>2</span></span> = const · q = q<sub>m</sub>cos ωt</p>
+</div>
+
+<div class="box hot"><h3><span class="n">12</span>Оптика</h3>
+<p>Отражение: α = β · преломление: n₁sin α = n₂sin γ · n = c/v · полное отражение: sin α₀ = 1/n</p>
+<p>Линза: D = 1/F (дптр) · <b>1/F = 1/d + 1/f</b> · Γ = f/d = H/h · решётка: d·sin φ = kλ</p>
+<p class="tiny">Для рассеивающей линзы F < 0; для мнимого изображения f < 0.</p>
+<p class="ex">F = 10 см, d = 15 см ⇒ f = 30 см, Γ = 2</p>
+</div>
+
+<div class="box"><h3><span class="n">13</span>Кванты, атом, ядро</h3>
+<p>E = hν = hc/λ · p = h/λ · <b>hν = A<sub>вых</sub> + E<sub>к</sub></b> · eU<sub>з</sub> = E<sub>к max</sub> · красная граница ν<sub>min</sub> = A/h</p>
+<p>N = N₀·2<sup>−t/T</sup> · A = Z + N · E = mc², ΔE = Δm·c² · 1 а.е.м. ≈ 931,5 МэВ</p>
+<p>α = ⁴₂He, β⁻ = ⁰₋₁e: при реакциях сохраняются заряд и массовое число.</p>
+<p class="ex">T = 2 сут, через 6 сут осталось 1/8 = 12,5 %</p>
+</div>
+
+<div class="box"><h3><span class="n">★</span>Константы и приставки</h3>
+<table class="ft small">
+<tr><td>g ≈ 10 м/с²</td><td>G = 6,67·10⁻¹¹ Н·м²/кг²</td></tr>
+<tr><td>e = 1,6·10⁻¹⁹ Кл</td><td>m<sub>e</sub> = 9,1·10⁻³¹ кг</td></tr>
+<tr><td>N<sub>A</sub> = 6·10²³ моль⁻¹</td><td>R = 8,31 Дж/(моль·К)</td></tr>
+<tr><td>k = 1,38·10⁻²³ Дж/К</td><td>h = 6,6·10⁻³⁴ Дж·с</td></tr>
+<tr><td>c = 3·10⁸ м/с</td><td>ε₀ = 8,85·10⁻¹² Ф/м</td></tr>
+<tr><td>1 эВ = 1,6·10⁻¹⁹ Дж</td><td>k = 9·10⁹ Н·м²/Кл²</td></tr></table>
+<p>н 10⁻⁹ · мк 10⁻⁶ · м 10⁻³ · с 10⁻² · к 10³ · М 10⁶ · Г 10⁹</p>
+</div>
+
+<div class="box"><h3><span class="n">Е</span>Единицы через основные</h3>
+<p>Н = кг·м/с² · Дж = Н·м · Вт = Дж/с · Па = Н/м² · Кл = А·с · В = Дж/Кл · Ом = В/А · Ф = Кл/В · Тл = Н/(А·м) · Вб = Тл·м² · Гн = Вб/А · Гц = с⁻¹ · дптр = м⁻¹</p>
+</div>
+
+<div class="box"><h3><span class="n">!</span>Алгоритм задачи</h3>
+<p>1) Дано и перевод в СИ. 2) Рисунок: силы, оси. 3) Закон: Ньютон / сохранение / уравнение газа / Ом. 4) Сначала решение в общем виде, потом числа. 5) Проверка размерности и правдоподобия.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ============ СТР 4. РУССКИЙ ТРЕНАЖЁР 1 ============ -->
+<section class="page rus" style="--fs:9pt">
+<div class="hdr"><div class="tag">РУС</div><div class="ttl"><b>Тренажёр по русскому 1/2: нормы и орфография</b><span>Формулировки в формате КИМ ЕГЭ. Задания авторские, составлены по типам открытого банка ФИПИ (не копии из банка). Ответы на стр. 5. Время: 25 мин.</span></div><div class="pg">дата ____ · верно ___ / 12<br>стр. 4 / 10</div></div>
+<div class="cols2">
+
+<div class="task"><span class="num">4</span><span class="q">Укажите варианты ответов, в которых верно выделена буква, обозначающая ударный гласный звук.</span>
+<p>1) звон<b>И</b>т 2) торт<b>Ы</b> 3) щав<b>Е</b>ль 4) кат<b>А</b>лог 5) облегч<b>И</b>т</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">5</span><span class="q">В одном из предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав пароним.</span>
+<p>1) Эта поездка стала для нас ПАМЯТНОЙ. 2) Он всегда был ПРАКТИЧНЫМ человеком. 3) Ученики ОДЕЛИ куртки и вышли на улицу. 4) Врач назначил ЛЕЧЕБНУЮ гимнастику. 5) На конкурсе отметили молодого ДИПЛОМАНТА.</p>Ответ:<span class="ans w"></span></div>
+
+<div class="task"><span class="num">6</span><span class="q">Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово. Выпишите это слово.</span>
+<p>В мае месяце мы всей семьёй поехали к бабушке в деревню.</p>Ответ:<span class="ans w"></span></div>
+
+<div class="task"><span class="num">7</span><span class="q">В одном из выделенных слов допущена ошибка в образовании формы слова. Исправьте ошибку и запишите слово правильно.</span>
+<p>пара НОСКОВ · держать ОБОИМИ руками · пять КИЛОГРАММОВ · ЛЯГТЕ на пол · в ДВУХСТАХ метрах</p>Ответ:<span class="ans w"></span></div>
+
+<div class="task"><span class="num">8</span><span class="q">Установите соответствие между грамматическими ошибками и предложениями, в которых они допущены: к каждой позиции первого столбца подберите позицию из второго.</span>
+<table class="small"><tr><th style="width:42%">Ошибки</th><th>Предложения</th></tr><tr><td>
+А) нарушение в построении предложения с причастным оборотом<br>
+Б) нарушение в построении предложения с деепричастным оборотом<br>
+В) неправильное употребление падежной формы несогласованного приложения<br>
+Г) ошибка в построении предложения с однородными членами<br>
+Д) нарушение связи между подлежащим и сказуемым</td><td>
+1) Подъезжая к станции, у меня слетела шляпа.<br>
+2) Мы прочитали в журнале «Огоньке» интересную статью.<br>
+3) Все, кто пришёл на концерт, остались довольны.<br>
+4) Пришедшие учащиеся на олимпиаду получили задания.<br>
+5) Я люблю и восхищаюсь живописью.<br>
+6) Те, кто занимался спортом, выглядели бодрыми.<br>
+7) Многие из тех, кто пришли на встречу, задавали вопросы.<br>
+8) Благодаря поддержке друзей он справился с трудностями.<br>
+9) Прочитав книгу, я написал отзыв.</td></tr></table>
+Ответ (А Б В Г Д):<span class="ans"></span></div>
+
+<div class="task"><span class="num">9</span><span class="q">Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква.</span>
+<p>1) з..ря, оз..рённый, з..рница<br>2) р..стение, выр..сли, р..сток<br>3) прик..снуться, к..сательная, к..саться<br>4) заж..гать, бл..стательный, выч..тать<br>5) пл..вец, пл..вучий, попл..вок</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">10</span><span class="q">Укажите варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква.</span>
+<p>1) пр..ехать, пр..открыть, пр..небречь<br>2) ра..бить, бе..шумный, и..жарить<br>3) раз..грать, сверх..нтересный, пред..юльский<br>4) об..ехать, с..ёмка, меж..ярусный<br>5) бе..толковый, и..писать, ра..сказ</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">11</span><span class="q">Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</span>
+<p>1) ключ..к, горош..к 2) танц..вать, ноч..вать 3) засушл..вый, молчал..вый 4) рассматр..вать, провер..ть 5) кругл..нький, зайч..к</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">12</span><span class="q">Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква.</span>
+<p>1) (они) стел..т, леч..щий 2) ненавид..шь, колебл..мый 3) (они) дыш..т, слыш..щий 4) (ты) завис..шь, (он) бре..т 5) вид..мый, (ты) гон..шь</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">13</span><span class="q">Укажите варианты ответов, в которых НЕ со словом пишется СЛИТНО. Раскройте скобки.</span>
+<p>1) Жизнь полна (НЕ)ВЗГОД. 2) На столе лежали (НЕ)ПРОВЕРЕННЫЕ учителем тетради. 3) Это был отнюдь (НЕ)ВЕСЁЛЫЙ рассказ. 4) (НЕ)ГОДУЯ на друга, он ушёл. 5) Дом был (НЕ)ВЫСОКИЙ, а низкий и широкий.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">14</span><span class="q">Укажите варианты ответов, в которых оба выделенных слова пишутся СЛИТНО. Раскройте скобки.</span>
+<p>1) Мы (ТО)ЖЕ решили остаться, (ЗА)ТО хорошо отдохнули.<br>2) Он съел (ПОЛ)ЛИМОНА и (В)ТЕЧЕНИЕ дня больше ничего не ел.<br>3) (ЧТО)БЫ ни случилось, (В)СЛЕДСТВИЕ дождя мы не уедем.<br>4) Он говорил (ПО)ДРУЖЕСКИ и делал всё (КОЕ)КАК.<br>5) (НА)ВСТРЕЧУ нам шёл человек, (ПО)ЭТОМУ мы остановились.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">15</span><span class="q">Укажите все цифры, на месте которых пишется НН.</span>
+<p>Серебря(1)ая луна освещала деревя(2)ый дом с застеклё(3)ой верандой, а на столе стояли жаре(4)ая картошка и тарелка с маринова(5)ыми грибами.</p>Ответ:<span class="ans"></span></div>
+
+<div class="box" style="break-inside:avoid"><h3><span class="n">4</span>Ударение (из словника ФИПИ)</h3>
+<p>аэроп<b>О</b>рты, б<b>А</b>нты, б<b>О</b>роду, вероиспов<b>Е</b>дание, деф<b>И</b>с, диспанс<b>Е</b>р, жалюз<b>И</b>, <b>И</b>ксы, катал<b>О</b>г, кварт<b>А</b>л, килом<b>Е</b>тр, кр<b>А</b>ны, лыжн<b>Я</b>, <b>О</b>трочество, парт<b>Е</b>р, ср<b>Е</b>дства, стол<b>Я</b>р, т<b>О</b>рты, ш<b>А</b>рфы, щав<b>Е</b>ль, эксп<b>Е</b>рт · брал<b>А</b>, взял<b>А</b>, звон<b>И</b>т, лил<b>А</b>, начал<b>А</b>, п<b>О</b>нял, понял<b>А</b>, пр<b>И</b>нял, принял<b>А</b>, облегч<b>И</b>ть, углуб<b>И</b>ть, кровоточ<b>И</b>ть · крас<b>И</b>вее, кух<b>О</b>нный, опт<b>О</b>вый, слив<b>О</b>вый, бал<b>О</b>ванный, включ<b>Ё</b>н, з<b>А</b>гнутый, нач<b>А</b>в, пон<b>Я</b>в, приб<b>Ы</b>в</p>
+</div>
+
+<div class="box" style="break-inside:avoid"><h3><span class="n">5–6</span>Паронимы и лексические нормы</h3>
+<p><b>надеть</b> (на себя: <i>надеть куртку</i>) / <b>одеть</b> (кого-то: <i>одеть ребёнка</i>) · <b>эффектный</b> (яркий) / <b>эффективный</b> (результативный) · <b>представить</b> (показать) / <b>предоставить</b> (дать) · абонент / абонемент · дипломат / дипломант · действенный / действительный · практичный / практический · экономный / экономичный / экономический · гарантийный / гарантированный.</p>
+<p><b>Плеоназм</b> (лишнее слово): <span class="no">памятный</span> сувенир, <span class="no">свободная</span> вакансия, май <span class="no">месяц</span>, <span class="no">моя</span> автобиография, <span class="no">впервые</span> познакомиться, <span class="no">главная</span> суть. <b>Сочетаемость:</b> <span class="no">играть значение</span> → иметь значение / играть роль.</p>
+</div>
+
+<div class="keyb" style="break-inside:avoid"><b>Самопроверка после решения:</b> каждую ошибку запиши в журнал (стр. 10): номер задания → правило с плаката → свой пример. Через день реши это задание снова, не подглядывая.</div>
+</div>
+</section>
+
+<!-- ============ СТР 5. РУССКИЙ ТРЕНАЖЁР 2 ============ -->
+<section class="page rus" style="--fs:8.6pt">
+<div class="hdr"><div class="tag">РУС</div><div class="ttl"><b>Тренажёр по русскому 2/2: пунктуация ★ задание 22 ★ работа с текстом</b><span>Расставь все знаки карандашом, потом запиши ответ. Время: 30 мин. Задания авторские, по типам банка ФИПИ.</span></div><div class="pg">дата ____ · верно ___ / 12<br>стр. 5 / 10</div></div>
+<div class="cols2">
+
+<div class="task"><span class="num">16</span><span class="q">Расставьте знаки препинания. Укажите два предложения, в которых нужно поставить ОДНУ запятую.</span>
+<p>1) Солнце село и в небе зажглись первые звёзды.<br>2) Ни ветер ни дождь ни холод не помешали нашей прогулке.<br>3) Он долго работал над докладом и наконец закончил его.<br>4) Утром шёл дождь и дул холодный ветер.<br>5) Мы хотели не только отдохнуть но и узнать много нового.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">17</span><span class="q">Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые.</span>
+<p>Тропинка (1) петлявшая между старыми соснами (2) вывела нас к сверкавшей на солнце (3) реке (4) и мы (5) остановившись на берегу (6) долго любовались закатом.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">18</span><span class="q">Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые.</span>
+<p>Друзья (1) этот фильм (2) по-моему (3) стоит посмотреть: он (4) ведь (5) вряд ли (6) оставит вас равнодушными.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">19</span><span class="q">Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые.</span>
+<p>Я понял (1) что (2) если не потороплюсь (3) то опоздаю на поезд (4) который отправлялся в шесть.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">20</span><span class="q">Расставьте знаки препинания: укажите все цифры, на месте которых должны стоять запятые.</span>
+<p>Солнце уже садилось (1) и (2) когда мы подошли к деревне (3) в окнах зажглись огни (4) и запахло свежим хлебом.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task"><span class="num">21</span><span class="q">Найдите предложения, в которых запятые ставятся в соответствии с одним и тем же правилом пунктуации. Запишите номера этих предложений.</span>
+<p>(1) Осень пришла незаметно. (2) Листья, сорванные ветром, кружились над дорогой. (3) Дети, конечно, обрадовались первому снегу. (4) Старый парк, засыпанный листвой, казался таинственным. (5) Мы шли молча, слушая шорох листьев. (6) Ночью ударил мороз, и лужи затянуло льдом.</p>Ответ:<span class="ans"></span></div>
+
+<div class="task" style="border:1.4pt solid var(--c);border-radius:1.5mm;padding:1mm 1.4mm"><span class="num">22</span><span class="q">Набор 1. Установите соответствие между фрагментами и средствами выразительности, использованными в них. К каждой позиции первого столбца подберите позицию из второго.</span>
+<table class="small"><tr><td style="width:62%">А) «В сто сорок солнц закат пылал» (В. Маяковский)<br>Б) Мы шли долго. Молча. Не оглядываясь.<br>В) Где ты, моё детство? Куда ушли те беззаботные дни?<br>Г) Ветер выл и стонал за окном всю ночь.<br>Д) «Они сошлись. Волна и камень, / Стихи и проза, лёд и пламень / Не столь различны меж собой» (А. Пушкин)</td>
+<td>1) эпитет<br>2) литота<br>3) олицетворение<br>4) сравнение<br>5) анафора<br>6) антитеза<br>7) риторический вопрос<br>8) гипербола<br>9) парцелляция</td></tr></table>
+Ответ (А Б В Г Д):<span class="ans"></span></div>
+
+<div class="task" style="border:1.4pt solid var(--c);border-radius:1.5mm;padding:1mm 1.4mm"><span class="num">22</span><span class="q">Набор 2. Установите соответствие между фрагментами и средствами выразительности.</span>
+<table class="small"><tr><td style="width:62%">А) «Белеет парус одинокой / В тумане моря голубом» (М. Лермонтов)<br>Б) «Клянусь я первым днём творенья, / Клянусь его последним днём» (М. Лермонтов)<br>В) Мой друг — настоящий вулкан идей.<br>Г) «Мужичок с ноготок» (Н. Некрасов)<br>Д) «Я три тарелки съел» (И. Крылов)</td>
+<td>1) эпитет<br>2) метафора<br>3) литота<br>4) сравнение<br>5) анафора<br>6) градация<br>7) фразеологизм<br>8) оксюморон<br>9) метонимия</td></tr></table>
+Ответ (А Б В Г Д):<span class="ans"></span></div>
+
+<div class="task" style="background:#fbecea;padding:1mm 1.4mm;border-radius:1.5mm"><span class="num">×2</span><span class="q">Второй круг пунктуации (решай в день 4, не глядя на ответы первого круга).</span>
+<p><b>16.</b> Укажите два предложения, в которых нужно поставить ОДНУ запятую. 1) Вечер был тёплый и тихий. 2) Я хотел позвонить другу но не нашёл телефон. 3) Ветер то стихал то снова усиливался. 4) По-моему и в городе и в деревне сейчас хорошо. 5) Мы гуляли в парке и в саду. <span class="ans"></span></p>
+<p><b>17.</b> Покрытые (1) первым снегом (2) поля (3) раскинувшиеся до самого горизонта (4) сверкали на солнце (5) радуя глаз. <span class="ans"></span></p>
+<p><b>18.</b> Он (1) вероятно (2) даже не догадывался (3) о нашем решении (4) и (5) по-видимому (6) не собирался ничего менять. <span class="ans"></span></p>
+<p><b>19.</b> Когда (1) мы вышли из леса (2) стало ясно (3) что дождь (4) который шёл всю ночь (5) наконец прекратился. <span class="ans"></span></p>
+<p><b>20.</b> Мы долго спорили (1) и (2) если бы не пришёл учитель (3) то спор продолжался бы до вечера (4) потому что никто не хотел уступать. <span class="ans"></span></p></div>
+<div class="task"><span class="num">Т</span><span class="q">Работа с текстом (типы заданий 23–26).</span>
+<p class="small">(1) Каждую осень старый парк менялся до неузнаваемости. (2) Он вспыхивал красками, и даже самые угрюмые прохожие замедляли шаг. (3) Эти краски держались недолго: уже через неделю ветер срывал листву. (4) Зато потом наступала тишина — светлая, прозрачная, почти звенящая. (5) В ней было что-то праздничное и одновременно печальное.</p>
+<p>а) Какие утверждения соответствуют содержанию текста? 1) Яркие краски парка сохранялись всю зиму. 2) После листопада в парке становилось тихо. 3) Осенний парк не привлекал внимания прохожих. 4) Тишина вызывала одновременно праздничное и печальное чувство. <span class="ans"></span></p>
+<p>б) Из предложения 5 выпишите контекстные антонимы. <span class="ans w"></span></p>
+<p>в) Среди предложений 2–5 найдите все, которые связаны с предыдущим при помощи личного местоимения. <span class="ans"></span></p>
+<p>г) Какое из предложений 2–5 связано с предыдущим при помощи указательного местоимения и лексического повтора? <span class="ans"></span></p></div>
+</div>
+
+<div class="keyb" style="margin-top:1mm"><b>ОТВЕТЫ (стр. 4–5).</b>
+<b>4</b> 135 (тОрты, каталОг) · <b>5</b> надели (надеть на себя) · <b>6</b> месяце (плеоназм) · <b>7</b> обеими (ж. р.) · <b>8</b> 41257 (верные: 3, 6, 8, 9) · <b>9</b> 14 (зар без ударения → а; и перед суфф. -а-) · <b>10</b> 45 (ъ; с перед глухим) · <b>11</b> 23 (-ева-: танцую, ночую; -лив-) · <b>12</b> 35 (дышать, слышать, видеть, гнать — II спр.) · <b>13</b> 14 (невзгоды и негодуя без НЕ не употребляются) · <b>14</b> 15 · <b>15</b> 235 (деревянный — искл.; застеклённой — приставка; маринованными — -ова-; серебряный — -ян-; жареная — без зависимых).
+<b>16</b> 15 (1: две основы; 5: «не только…, но и»; 2: две запятые; 3: однородные сказуемые; 4: общее «утром») · <b>17</b> 12456 (3 — оборот стоит перед словом «реке») · <b>18</b> 123 («ведь», «вряд ли» не вводные) · <b>19</b> 134 (стык «что если»: запятой нет, потому что дальше «то») · <b>20</b> 123 (на месте 4 нет: «когда мы подошли…» — общее придаточное) · <b>21</b> 24 (причастные обороты после слова) · <b>22-1</b> 89736 · <b>22-2</b> 15239 · <b>Т</b> а) 24; б) праздничное, печальное; в) 25 (он, в ней); г) 3 («эти краски»). <b>Второй круг:</b> 16 — 23 (в 4 две запятые); 17 — 345; 18 — 1256 (перед «и» запятой нет, после «и» стоит вводное); 19 — 2345; 20 — 134.</div>
+</section>
+
+<!-- ============ СТР 6. МАТЕМАТИКА ТРЕНАЖЁР 1 ============ -->
+<section class="page mat" style="--fs:10pt">
+<div class="hdr"><div class="tag">МАТ</div><div class="ttl"><b>Тренажёр по математике 1/2: часть 1, задания 1–7</b><span>Задания авторские, по прототипам открытого банка ФИПИ (числа изменены). Ответ — целое число или конечная десятичная дробь. Ответы на стр. 7.</span></div><div class="pg">дата ____ · верно ___ / 34<br>стр. 6 / 10</div></div>
+<div class="cols2">
+<div class="task"><span class="num">1.1</span>В треугольнике ABC угол C равен 90°, AB = 10, BC = 6. Найдите cos B. <span class="ans"></span></div>
+<div class="task"><span class="num">1.2</span>Центральный угол на 36° больше острого вписанного угла, опирающегося на ту же дугу окружности. Найдите вписанный угол (в градусах). <span class="ans"></span></div>
+<div class="task"><span class="num">1.3</span>Диагонали ромба равны 10 и 24. Найдите сторону ромба. <span class="ans"></span></div>
+<div class="task"><span class="num">1.4</span>В треугольнике ABC стороны AC = BC, угол C равен 52°. Найдите угол A (в градусах). <span class="ans"></span></div>
+<div class="task"><span class="num">1.5</span>Катеты прямоугольного треугольника равны 6 и 8. Найдите радиус описанной окружности. <span class="ans"></span></div>
+<div class="task"><span class="num">1.6</span>Основания трапеции равны 4 и 10, высота равна 6. Найдите площадь трапеции. <span class="ans"></span></div>
+<div class="task"><span class="num">2.1</span>Даны векторы a(3; −4) и b(1; 2). Найдите длину вектора a. <span class="ans"></span></div>
+<div class="task"><span class="num">2.2</span>Для тех же векторов найдите скалярное произведение a·b. <span class="ans"></span></div>
+<div class="task"><span class="num">2.3</span>Даны векторы c(1; 7) и d(2; −3). Найдите длину вектора c + d. <span class="ans"></span></div>
+<div class="task"><span class="num">3.1</span>Объём куба равен 27. Найдите площадь его поверхности. <span class="ans"></span></div>
+<div class="task"><span class="num">3.2</span>Радиус основания цилиндра равен 3, высота 5. Найдите объём цилиндра, делённый на π. <span class="ans"></span></div>
+<div class="task"><span class="num">3.3</span>Во сколько раз увеличится объём конуса, если радиус его основания увеличить в 2 раза, а высоту оставить прежней? <span class="ans"></span></div>
+<div class="task"><span class="num">3.4</span>Измерения прямоугольного параллелепипеда равны 2, 3 и 6. Найдите длину его диагонали. <span class="ans"></span></div>
+<div class="task"><span class="num">3.5</span>Объём шара равен 36π. Найдите радиус шара. <span class="ans"></span></div>
+<div class="task"><span class="num">3.6</span>Сторона основания правильной четырёхугольной пирамиды равна 6, высота равна 4. Найдите объём пирамиды. <span class="ans"></span></div>
+<div class="task"><span class="num">4.1</span>В сборнике 25 билетов, в 10 из них есть вопрос о неравенствах. Найдите вероятность того, что в случайно выбранном билете этого вопроса <b>не будет</b>. <span class="ans"></span></div>
+<div class="task"><span class="num">4.2</span>Игральный кубик бросают дважды. Найдите вероятность того, что в сумме выпадет 8 очков. Результат округлите до сотых. <span class="ans"></span></div>
+<div class="task"><span class="num">4.3</span>На чемпионате выступают 20 спортсменов: 8 из России, 5 из Китая, остальные из других стран. Порядок выступлений определяется жребием. Найдите вероятность того, что последним выступит спортсмен из России или Китая. <span class="ans"></span></div>
+<div class="task"><span class="num">5.1</span>Стрелок попадает в мишень с вероятностью 0,8. Он стреляет 3 раза. Найдите вероятность того, что первые два раза он попал, а третий — промахнулся. <span class="ans"></span></div>
+<div class="task"><span class="num">5.2</span>Две фабрики выпускают одинаковые стёкла: первая — 40 % всех стёкол, вторая — 60 %. Первая выпускает 3 % бракованных стёкол, вторая — 2 %. Найдите вероятность того, что случайно купленное стекло окажется бракованным. <span class="ans"></span></div>
+<div class="task"><span class="num">5.3</span>Вероятность того, что новый чайник прослужит больше года, равна 0,93, а больше двух лет — 0,81. Найдите вероятность того, что он прослужит больше года, но меньше двух лет. <span class="ans"></span></div>
+<div class="task"><span class="num">5.4</span>Монету бросают 3 раза. Найдите вероятность того, что орёл выпадет хотя бы один раз. <span class="ans"></span></div>
+<div class="task"><span class="num">6.1</span>Найдите корень уравнения log₂(x + 3) = 4. <span class="ans"></span></div>
+<div class="task"><span class="num">6.2</span>Найдите корень уравнения 3<sup>x − 2</sup> = 27. <span class="ans"></span></div>
+<div class="task"><span class="num">6.3</span>Решите уравнение x² − 7x + 10 = 0. Если корней несколько, запишите меньший. <span class="ans"></span></div>
+<div class="task"><span class="num">6.4</span>Найдите корень уравнения √(15 − 2x) = 3. <span class="ans"></span></div>
+<div class="task"><span class="num">6.5</span>Найдите корень уравнения (1/7)<sup>x − 4</sup> = 49. <span class="ans"></span></div>
+<div class="task"><span class="num">6.6</span>Найдите корень уравнения log₃(x + 1) = log₃(2x − 5). <span class="ans"></span></div>
+<div class="task"><span class="num">7.1</span>Найдите значение выражения 5<sup>log₅7</sup> + log₂32. <span class="ans"></span></div>
+<div class="task"><span class="num">7.2</span>Найдите значение выражения (√13 − √7)(√13 + √7). <span class="ans"></span></div>
+<div class="task"><span class="num">7.3</span>Найдите 18·cos 2α, если cos α = <span class="fr"><span>1</span><span>3</span></span>. <span class="ans"></span></div>
+<div class="task"><span class="num">7.4</span>Найдите значение выражения <span class="fr"><span>2<sup>3,5</sup>·3<sup>5,5</sup></span><span>6<sup>4,5</sup></span></span>. <span class="ans"></span></div>
+<div class="task"><span class="num">7.5</span>Найдите tg α, если sin α = −0,6 и α ∈ (π; 3π/2). <span class="ans"></span></div>
+<div class="task"><span class="num">7.6</span>Найдите значение выражения log₂56 − log₂7. <span class="ans"></span></div>
+</div>
+<div class="keyb"><b>Как работать:</b> 1-й проход — 25 мин без плаката. 2-й проход — неверные задачи с плакатом. В журнал ошибок вписывай <b>тип ошибки</b>: формула / вычисление / невнимательность / не понял условие. Невнимательность лечится проверкой ответа подстановкой.</div>
+<div class="note">Банк для добора задач: fipi.ru → «Открытый банк заданий ЕГЭ» → Математика. Профильный уровень; или РЕШУ ЕГЭ (ege.sdamgia.ru) → «Каталог заданий» → нужный номер.</div>
+</section>
+
+<!-- ============ СТР 7. МАТЕМАТИКА ТРЕНАЖЁР 2 ============ -->
+<section class="page mat" style="--fs:8.8pt">
+<div class="hdr"><div class="tag">МАТ</div><div class="ttl"><b>Тренажёр по математике 2/2: задания 8–12 и вход во вторую часть</b><span>№13, 15, 16 оформляй полностью: ход решения + ответ. Задания авторские, по типам банка ФИПИ.</span></div><div class="pg">дата ____ · верно ___ / 21<br>стр. 7 / 10</div></div>
+<div class="cols2">
+<div class="task"><div class="fig"><!--G1--></div><span class="num">8.1</span>На рисунке изображены график функции y = f(x) и касательная к нему в точке с абсциссой x₀. Найдите значение производной f(x) в точке x₀. <span class="ans"></span><div style="clear:both"></div></div>
+<div class="task"><span class="num">8.2</span>Материальная точка движется прямолинейно по закону x(t) = t³ − 3t² + 2t (x — в метрах, t — в секундах). Найдите её скорость (в м/с) в момент t = 3 с. <span class="ans"></span></div>
+<div class="task"><span class="num">8.3</span>Прямая y = 4x + 7 параллельна касательной к графику функции y = x² − 2x + 3. Найдите абсциссу точки касания. <span class="ans"></span></div>
+<div class="task"><span class="num">9.1</span>Высота над землёй подброшенного вверх мяча меняется по закону h(t) = 1,6 + 8t − 5t² (h — в метрах, t — в секундах). Сколько секунд мяч будет находиться на высоте не менее 3 метров? <span class="ans"></span></div>
+<div class="task"><span class="num">9.2</span>Мощность тока вычисляется по формуле P = I²R. Найдите сопротивление R (в омах), если P = 72 Вт, I = 3 А. <span class="ans"></span></div>
+<div class="task"><span class="num">10.1</span>Велосипедист проехал 60 км от A до B. Обратно он ехал со скоростью на 10 км/ч больше и затратил на 3 часа меньше. Найдите скорость велосипедиста на пути из A в B (в км/ч). <span class="ans"></span></div>
+<div class="task"><span class="num">10.2</span>Смешали 4 литра 15-процентного водного раствора вещества с 6 литрами 25-процентного раствора того же вещества. Найдите концентрацию (в %) получившегося раствора. <span class="ans"></span></div>
+<div class="task"><span class="num">10.3</span>Первая труба наполняет бак за 6 часов, вторая — за 3 часа. За сколько часов наполнят бак обе трубы, работая вместе? <span class="ans"></span></div>
+<div class="task"><span class="num">10.4</span>Цена товара выросла на 20 %, а затем снизилась на 20 %. На сколько процентов итоговая цена меньше исходной? <span class="ans"></span></div>
+<div class="task"><div class="fig"><!--G2--></div><span class="num">11</span>На рисунке изображён график функции f(x) = x² + bx + c (точки графика с целыми координатами отмечены). Найдите f(6). <span class="ans"></span><div style="clear:both"></div></div>
+<div class="task"><span class="num">12.1</span>Найдите наименьшее значение функции y = x³ − 3x + 4 на отрезке [0; 2]. <span class="ans"></span></div>
+<div class="task"><span class="num">12.2</span>Найдите точку максимума функции y = x³ − 12x + 5. <span class="ans"></span></div>
+<div class="task"><span class="num">12.3</span>Найдите точку минимума функции y = (x − 8)e<sup>x − 7</sup>. <span class="ans"></span></div>
+<div class="task"><span class="num">12.4</span>Найдите наибольшее значение функции y = 12x − 12tg x − 18 на отрезке [0; π/4]. <span class="ans"></span></div>
+<div class="task"><span class="num">13</span><b>а)</b> Решите уравнение 2sin²x + sin x − 1 = 0. <b>б)</b> Укажите корни этого уравнения, принадлежащие отрезку [π; 5π/2].<div style="height:36mm;margin-top:1mm;border:.5pt solid #aaa;border-radius:1mm;background:repeating-linear-gradient(#fff 0 5.5mm,#ddd 5.5mm 5.8mm)"></div></div>
+<div class="task"><span class="num">15.1</span>Решите неравенство log₂(x − 1) + log₂(x + 1) ≤ 3.<div style="height:22mm;margin-top:1mm;border:.5pt solid #aaa;border-radius:1mm;background:repeating-linear-gradient(#fff 0 5.5mm,#ddd 5.5mm 5.8mm)"></div></div>
+<div class="task"><span class="num">15.2</span>Решите неравенство 4<sup>x</sup> − 5·2<sup>x</sup> + 4 ≤ 0.<div style="height:22mm;margin-top:1mm;border:.5pt solid #aaa;border-radius:1mm;background:repeating-linear-gradient(#fff 0 5.5mm,#ddd 5.5mm 5.8mm)"></div></div>
+<div class="task"><span class="num">16</span>В июле планируется взять кредит на 2,1 млн рублей. Каждый январь долг возрастает на 10 % по сравнению с концом предыдущего года; с февраля по июнь нужно выплатить часть долга. Кредит будет полностью погашен двумя равными платежами (за 2 года). Найдите размер платежа (в рублях).<div style="height:30mm;margin-top:1mm;border:.5pt solid #aaa;border-radius:1mm;background:repeating-linear-gradient(#fff 0 5.5mm,#ddd 5.5mm 5.8mm)"></div></div>
+</div>
+<div class="keyb"><b>ОТВЕТЫ (стр. 6–7).</b> 1.1 — 0,6 · 1.2 — 36 · 1.3 — 13 · 1.4 — 64 · 2.1 — 5 · 2.2 — −5 · 3.1 — 54 · 3.2 — 45 · 3.3 — 4 · 3.4 — 7 · 1.5 — 5 · 1.6 — 42 · 2.3 — 5 · 3.5 — 3 · 3.6 — 48 · 4.3 — 0,65 · 5.3 — 0,12 · 5.4 — 0,875 · 6.5 — 2 · 6.6 — 6 · 7.4 — 1,5 · 7.5 — 0,75 · 7.6 — 3 · 4.1 — 0,6 · 4.2 — 0,14 (5/36) · 5.1 — 0,128 · 5.2 — 0,024 · 6.1 — 13 · 6.2 — 5 · 6.3 — 2 · 6.4 — 3 · 7.1 — 12 · 7.2 — 6 · 7.3 — −14 (cos 2α = 2/9 − 1 = −7/9) · 8.1 — 1,5 (Δy/Δx = 3/2 по точкам (2; −1) и (4; 2)) · 8.2 — 11 (v = 3t² − 6t + 2) · 8.3 — 3 (2x − 2 = 4) · 9.1 — 1,2 (корни 0,2 и 1,4) · 9.2 — 8 · 10.1 — 10 · 10.2 — 21 · 10.3 — 2 · 11 — 15 (f = x² − 4x + 3) · 12.1 — 2 · 12.2 — −2 · 12.3 — 7 (y′ = (x − 7)e<sup>x−7</sup>) · 10.4 — 4 (1,2·0,8 = 0,96) · 12.4 — −18 (y′ = 12 − 12/cos²x ≤ 0, наибольшее при x = 0)<br>
+<b>13:</b> sin x = ½ или sin x = −1 ⇒ а) π/6 + 2πk; 5π/6 + 2πk; −π/2 + 2πk, k ∈ Z; б) 3π/2; 13π/6. · <b>15.1:</b> ОДЗ x > 1; x² − 1 ≤ 8 ⇒ <b>(1; 3]</b>. · <b>15.2:</b> t = 2<sup>x</sup>: 1 ≤ t ≤ 4 ⇒ <b>[0; 2]</b>. · <b>16:</b> (2,1·1,1 − x)·1,1 − x = 0 ⇒ 2,1x = 2,541 млн ⇒ x = <b>1 210 000</b> руб. (проверка: 2,31 − 1,21 = 1,1; 1,1·1,1 = 1,21 ✓).</div>
+</section>
+
+<!-- ============ СТР 8. ФИЗИКА ТРЕНАЖЁР ============ -->
+<section class="page phy" style="--fs:8.6pt">
+<div class="hdr"><div class="tag">ФИЗ</div><div class="ttl"><b>Тренажёр по физике: формулы и задачи по всем разделам</b><span>Часть А — заполни из памяти (закрой плакат). Часть Б — задачи на одну-две формулы, g = 10 м/с². Задания авторские, в стиле части 1 ЕГЭ. Ответы внизу.</span></div><div class="pg">дата ____ · А ___ / 20 · Б ___ / 24<br>стр. 8 / 10</div></div>
+<div class="box"><h3><span class="n">А</span>Проверка формул и единиц (запиши в пустую клетку)</h3>
+<table class="small">
+<tr><td style="width:25%">1. Ускорение: a =</td><td style="width:25%"></td><td style="width:25%">11. Тонкая линза:</td><td></td></tr>
+<tr><td>2. Путь без времени: s =</td><td></td><td>12. Фотоэффект (Эйнштейн):</td><td></td></tr>
+<tr><td>3. Центростремит. ускорение:</td><td></td><td>13. 1 Тл = (через Н, А, м)</td><td></td></tr>
+<tr><td>4. Всемирное тяготение: F =</td><td></td><td>14. 1 Гн =</td><td></td></tr>
+<tr><td>5. Сила Архимеда: F<sub>А</sub> =</td><td></td><td>15. 1 Дж = (кг, м, с)</td><td></td></tr>
+<tr><td>6. Пружинный маятник: T =</td><td></td><td>16. 1 Ф =</td><td></td></tr>
+<tr><td>7. Менделеев–Клапейрон:</td><td></td><td>17. 1 Па = (кг, м, с)</td><td></td></tr>
+<tr><td>8. I закон термодинамики:</td><td></td><td>18. Что такое ν в МКТ / в волнах?</td><td></td></tr>
+<tr><td>9. Ом для полной цепи: I =</td><td></td><td>19. КПД Карно: η =</td><td></td></tr>
+<tr><td>10. Сила Ампера: F<sub>А</sub> =</td><td></td><td>20. Закон радиоактивного распада: N =</td><td></td></tr>
+</table></div>
+<div class="box" style="flex:1"><h3><span class="n">Б</span>Задачи (ответ — число в указанных единицах)</h3>
+<div class="cols2" style="column-gap:4mm">
+<div class="task"><span class="num">1</span><b>Кинематика.</b> Тело свободно падает с высоты 45 м без начальной скорости. Сколько секунд длится падение? <span class="ans"></span></div>
+<div class="task"><span class="num">2</span><b>Динамика.</b> Автомобиль массой 1000 кг разгоняется из состояния покоя до 20 м/с за 10 с. Найдите равнодействующую силу (Н). <span class="ans"></span></div>
+<div class="task"><span class="num">3</span><b>Энергия.</b> Пружину жёсткостью 200 Н/м растянули на 5 см. Найдите её потенциальную энергию (Дж). <span class="ans"></span></div>
+<div class="task"><span class="num">4</span><b>Импульс.</b> Шар массой 2 кг, движущийся со скоростью 3 м/с, сталкивается с покоящимся шаром массой 1 кг, и шары слипаются. Найдите их скорость после удара (м/с). <span class="ans"></span></div>
+<div class="task"><span class="num">5</span><b>Гидростатика.</b> Найдите давление воды на глубине 20 м без учёта атмосферного (кПа). ρ = 1000 кг/м³. <span class="ans"></span></div>
+<div class="task"><span class="num">6</span><b>Газы.</b> При постоянной температуре давление идеального газа увеличили в 3 раза. Во сколько раз и как изменился объём? <span class="ans w"></span></div>
+<div class="task"><span class="num">7</span><b>Термодинамика.</b> Газ получил 500 Дж теплоты и совершил работу 200 Дж. На сколько джоулей изменилась его внутренняя энергия? <span class="ans"></span></div>
+<div class="task"><span class="num">8</span><b>Тепловой двигатель.</b> Температура нагревателя 500 К, холодильника 300 К. Найдите максимально возможный КПД (%). <span class="ans"></span></div>
+<div class="task"><span class="num">9</span><b>Электростатика.</b> Два точечных заряда по 2 мкКл находятся на расстоянии 0,3 м. Найдите силу их взаимодействия (Н). <span class="ans"></span></div>
+<div class="task"><span class="num">10</span><b>Ток.</b> Резисторы 4 Ом и 6 Ом соединены параллельно и подключены к напряжению 12 В. Найдите общий ток (А). <span class="ans"></span></div>
+<div class="task"><span class="num">11</span><b>Магнетизм.</b> Проводник длиной 0,5 м с током 4 А находится в однородном поле с индукцией 0,2 Тл перпендикулярно линиям. Найдите силу Ампера (Н). <span class="ans"></span></div>
+<div class="task"><span class="num">12</span><b>Колебания.</b> Найдите период колебаний математического маятника длиной 2,5 м (с), π ≈ 3,14. <span class="ans"></span></div>
+<div class="task"><span class="num">13</span><b>Оптика.</b> Предмет находится на расстоянии 15 см от собирающей линзы с фокусным расстоянием 10 см. На каком расстоянии (см) от линзы получится изображение? <span class="ans"></span></div>
+<div class="task"><span class="num">14</span><b>Фотоэффект.</b> Работа выхода — 2 эВ, энергия фотона — 5 эВ. Найдите максимальную кинетическую энергию фотоэлектронов (эВ). <span class="ans"></span></div>
+<div class="task"><span class="num">15</span><b>Ядро.</b> Период полураспада изотопа — 2 суток. Какой процент ядер останется через 6 суток? <span class="ans"></span></div>
+<div class="task"><span class="num">16</span><b>Кинематика.</b> Тело брошено вертикально вверх со скоростью 20 м/с. Найдите максимальную высоту подъёма (м). <span class="ans"></span></div>
+<div class="task"><span class="num">17</span><b>Трение.</b> Брусок массой 2 кг тянут по горизонтальной поверхности силой 10 Н, μ = 0,3. Найдите ускорение бруска (м/с²). <span class="ans"></span></div>
+<div class="task"><span class="num">18</span><b>Сохранение энергии.</b> Камень падает без начальной скорости с высоты 20 м. Найдите его скорость у земли (м/с), сопротивлением пренебречь. <span class="ans"></span></div>
+<div class="task"><span class="num">19</span><b>Газ.</b> 2 моль идеального газа находятся при температуре 300 К и давлении 100 кПа. Найдите объём газа (м³), округлив до сотых. <span class="ans"></span></div>
+<div class="task"><span class="num">20</span><b>Теплота.</b> Сколько теплоты нужно, чтобы нагреть 2 кг воды от 20 °C до 70 °C? c = 4200 Дж/(кг·°C). Ответ — в кДж. <span class="ans"></span></div>
+<div class="task"><span class="num">21</span><b>Конденсатор.</b> Конденсатор ёмкостью 2 мкФ заряжен до напряжения 100 В. Найдите энергию его поля (Дж). <span class="ans"></span></div>
+<div class="task"><span class="num">22</span><b>Полная цепь.</b> ЭДС источника — 12 В, внутреннее сопротивление — 1 Ом, внешнее — 5 Ом. Найдите напряжение на внешнем сопротивлении (В). <span class="ans"></span></div>
+<div class="task"><span class="num">23</span><b>Фотон.</b> Найдите энергию фотона с длиной волны 600 нм (Дж). h = 6,6·10⁻³⁴ Дж·с, c = 3·10⁸ м/с. <span class="ans w"></span></div>
+<div class="task"><span class="num">24</span><b>Контур.</b> Найдите период колебаний в контуре с L = 0,1 Гн и C = 10 мкФ (мс), π ≈ 3,14. <span class="ans"></span></div>
+</div></div>
+<div class="keyb"><b>ОТВЕТЫ. А:</b> 1) (v − v₀)/t · 2) (v² − v₀²)/2a · 3) v²/R · 4) Gm₁m₂/r² · 5) ρ<sub>ж</sub>gV · 6) 2π√(m/k) · 7) pV = (m/M)RT · 8) Q = ΔU + A · 9) ℰ/(R + r) · 10) IBl·sin α · 11) 1/F = 1/d + 1/f · 12) hν = A<sub>вых</sub> + E<sub>к</sub> · 13) Н/(А·м) · 14) Вб/А = В·с/А · 15) кг·м²/с² · 16) Кл/В · 17) Н/м² = кг/(м·с²) · 18) количество вещества (моль) / частота (Гц) · 19) (T₁ − T₂)/T₁ · 20) N₀·2<sup>−t/T</sup>.
+<b>Б:</b> 1) 3 · 2) 2000 · 3) 0,25 · 4) 2 · 5) 200 · 6) уменьшился в 3 раза · 7) 300 · 8) 40 · 9) 0,4 · 10) 5 · 11) 0,4 · 12) 3,14 · 13) 30 · 14) 3 · 15) 12,5 · 16) 20 · 17) 2 (F<sub>тр</sub> = 6 Н) · 18) 20 · 19) 0,05 (V = νRT/p ≈ 0,0499) · 20) 420 · 21) 0,01 · 22) 10 (I = 2 А) · 23) 3,3·10⁻¹⁹ · 24) 6,28 (T = 2π·10⁻³ с).</div>
+</section>
+
+<!-- ============ СТР 9. ПЛАН 1 ============ -->
+<section class="page pln" style="--fs:8.5pt">
+<div class="hdr"><div class="tag">ПЛАН</div><div class="ttl"><b>Интенсив 26–30 ноября: 5 дней до очного обучения 1 декабря</b><span>Приоритеты: РУССКИЙ (зачёт части 1: пунктуация 16–21 и №22) → МАТЕМАТИКА (№1–12 без потерь) → ФИЗИКА (формулы и расчёт). Около 4,5 ч в день.</span></div><div class="pg">стр. 9 / 10</div></div>
+<div class="row" style="margin-bottom:1.6mm">
+<div class="box" style="margin:0"><h3><span class="n">⏱</span>Ежедневный порядок</h3>
+<p><b>1. Разминка, 10 мин:</b> закрой половину плаката и воспроизведи 10 правил или формул дня.</p>
+<p><b>2. Русский, 90 мин:</b> правило с плаката → тренажёр → 15–20 заданий из банка.</p>
+<p><b>3. Математика, 75 мин:</b> формулы → тренажёр → банк.</p>
+<p><b>4. Физика, 50 мин:</b> раздел плаката → задачи → банк.</p>
+<p><b>5. Контроль дня, 15 мин</b> (без подсказок) + журнал ошибок, 10 мин.</p>
+<p class="small">Перерыв 10 мин после каждого блока. Если день сорвался, сделай <b>минимум</b>: разминку, русский и контроль.</p></div>
+<div class="box" style="margin:0"><h3><span class="n">🔗</span>Где брать задания</h3>
+<p><b>ФИПИ:</b> fipi.ru → «Открытый банк заданий ЕГЭ» → предмет → тема.</p>
+<p><b>РЕШУ ЕГЭ:</b> rus-ege.sdamgia.ru, ege.sdamgia.ru, phys-ege.sdamgia.ru → «Каталог заданий» → номер. Там же «Тренировочные варианты» для дня 5.</p>
+<p><b>Сверка формата:</b> демоверсия и кодификатор ФИПИ 2027 (нумерация, формат №22 и №7).</p>
+<p class="small"><b>«Банк ×15»</b> — реши 15 заданий этого номера подряд и отметь в квадратиках число верных.</p></div>
+</div>
+
+<div class="day"><h3><span>ДЕНЬ 1 · Чт 26.11 · «Каркас пунктуации»</span><span>баллы: ___ / 13</span></h3>
+<div class="b"><i>Разминка</i><span><span class="cb"></span>Плакат РУС №16 и №18 вслух · <span class="cb"></span>плакат МАТ «Планиметрия»</span></div>
+<div class="b"><i>Русский</i><span><span class="cb"></span>Тренажёр №16, №18 · <span class="cb"></span>банк №16 ×15 · <span class="cb"></span>банк №18 ×10 · <span class="cb"></span>№22: выучить 11 тропов, к каждому свой пример · <span class="cb"></span>тренажёр №22, набор 1</span></div>
+<div class="b"><i>Математика</i><span><span class="cb"></span>Тренажёр 1.1–3.6 · <span class="cb"></span>банк №1 ×8 · <span class="cb"></span>банк №2 ×4 · <span class="cb"></span>банк №3 ×6</span></div>
+<div class="b"><i>Физика</i><span><span class="cb"></span>Плакат 1–2 (кинематика, динамика) · <span class="cb"></span>тренажёр Б1, Б2 · <span class="cb"></span>банк: 6 задач на механику</span></div>
+<div class="b"><i>Контроль</i><span><span class="cb"></span>10 формул механики на чистом листе · <span class="cb"></span>5 новых заданий №16 · цель ≥ 4/5: ___ / 5</span></div></div>
+
+<div class="day"><h3><span>ДЕНЬ 2 · Пт 27.11 · «Обособления и СПП, вероятность»</span><span>баллы: ___ / 13</span></h3>
+<div class="b"><i>Разминка</i><span><span class="cb"></span>Плакат РУС №17, №19 · <span class="cb"></span>№22 фигуры · <span class="cb"></span>МАТ «Вероятность»</span></div>
+<div class="b"><i>Русский</i><span><span class="cb"></span>Тренажёр №17, №19 · <span class="cb"></span>банк №17 ×15 · <span class="cb"></span>банк №19 ×10 · <span class="cb"></span>тренажёр №22, набор 2 · <span class="cb"></span>тренажёр №9–10 + банк ×10</span></div>
+<div class="b"><i>Математика</i><span><span class="cb"></span>Тренажёр 4.1–6.6 · <span class="cb"></span>банк №4 ×6 · <span class="cb"></span>банк №5 ×6 · <span class="cb"></span>банк №6 ×6</span></div>
+<div class="b"><i>Физика</i><span><span class="cb"></span>Плакат 3–5 · <span class="cb"></span>тренажёр Б3–Б5, Б16–Б18 · <span class="cb"></span>банк: 6 задач (импульс, энергия, давление)</span></div>
+<div class="b"><i>Контрольная №1, 20 мин</i><span><span class="cb"></span>Русский №16–19 по 3 задания из банка: ___ / 12 · <span class="cb"></span>все формулы механики: ___ / 20</span></div></div>
+
+<div class="day"><h3><span>ДЕНЬ 3 · Сб 28.11 · «Сложные предложения, производная»</span><span>баллы: ___ / 13</span></h3>
+<div class="b"><i>Разминка</i><span><span class="cb"></span>Плакат РУС №20, №21 · <span class="cb"></span>МАТ «Производная», таблица тригонометрии</span></div>
+<div class="b"><i>Русский</i><span><span class="cb"></span>Тренажёр №20, №21 · <span class="cb"></span>банк №20 ×10 · <span class="cb"></span>банк №21 ×8 · <span class="cb"></span>банк №22 ×5 полных заданий · <span class="cb"></span>тренажёр №11–13</span></div>
+<div class="b"><i>Математика</i><span><span class="cb"></span>Тренажёр 7.1–9.2 · <span class="cb"></span>банк №7 ×6 · <span class="cb"></span>банк №8 ×6 · <span class="cb"></span>банк №9 ×4</span></div>
+<div class="b"><i>Физика</i><span><span class="cb"></span>Плакат 6–8 · <span class="cb"></span>тренажёр Б6–Б9, Б19–Б20 · <span class="cb"></span>банк: 6 задач (МКТ, термодинамика, Кулон)</span></div>
+<div class="b"><i>Контроль</i><span><span class="cb"></span>2 задания №22 на время (≤ 4 мин каждое): ___ / 10 · <span class="cb"></span>таблица sin/cos/tg из памяти: ___ / 15</span></div></div>
+
+<div class="day"><h3><span>ДЕНЬ 4 · Вс 29.11 · «Нормы, задачи 10–13, электричество и оптика»</span><span>баллы: ___ / 13</span></h3>
+<div class="b"><i>Разминка</i><span><span class="cb"></span>Плакат РУС №4–8, №14–15 · <span class="cb"></span>ФИЗ 9–13</span></div>
+<div class="b"><i>Русский</i><span><span class="cb"></span>Тренажёр №4–8, №14–15, «Т» · <span class="cb"></span>банк №8 ×5 · <span class="cb"></span>банк №15 ×5 · <span class="cb"></span>стр. 5 «Второй круг» · <span class="cb"></span>пунктуация вперемешку №16–21 ×12</span></div>
+<div class="b"><i>Математика</i><span><span class="cb"></span>Тренажёр 10.1–13 · <span class="cb"></span>банк №10 ×4 · <span class="cb"></span>банк №11 ×3 · <span class="cb"></span>банк №12 ×5 · <span class="cb"></span>1 задание №13 из банка</span></div>
+<div class="b"><i>Физика</i><span><span class="cb"></span>Тренажёр Б10–Б15, Б21–Б24 · <span class="cb"></span>тренажёр А целиком из памяти · <span class="cb"></span>банк: 6 задач (ток, магнетизм, оптика)</span></div>
+<div class="b"><i>Контрольная №2, 25 мин</i><span><span class="cb"></span>Русский №16–22 (по 1 из банка): ___ / 7 · <span class="cb"></span>математика №1, 4, 6, 8, 10, 12: ___ / 6</span></div></div>
+
+<div class="day"><h3><span>ДЕНЬ 5 · Пн 30.11 · «Итоговая контрольная и разбор»</span><span>баллы: ___ / 30</span></h3>
+<div class="b"><i>Русский</i><span><span class="cb"></span>Тренировочный вариант, часть 1 (№1–26), 90 мин по таймеру: ___ / 26</span></div>
+<div class="b"><i>Математика</i><span><span class="cb"></span>Вариант, часть 1 (№1–12), 75 мин: ___ / 12 · <span class="cb"></span>тренажёр 15.1, 15.2, 16</span></div>
+<div class="b"><i>Физика</i><span><span class="cb"></span>Тренажёр А на чистом листе: ___ / 20 · <span class="cb"></span>10 заданий части 1 варианта: ___ / 10</span></div>
+<div class="b"><i>Разбор</i><span><span class="cb"></span>Все ошибки в журнал · <span class="cb"></span>«Топ-5 тем» для учителя 1 декабря (стр. 10) · <span class="cb"></span>перерешать задания из журнала</span></div></div>
+<div class="row" style="margin-top:.4mm">
+<div class="box" style="flex:1.15"><h3><span class="n">🎯</span>Цели к 1 декабря (итоговая, день 5)</h3>
+<table class="small"><tr><th>Что проверяем</th><th>Сейчас</th><th>Цель</th></tr>
+<tr><td>Русский: пунктуация №16–21</td><td>слабо</td><td class="k">≥ 5 из 6</td></tr>
+<tr><td>Русский: №22</td><td>слабо</td><td class="k">≥ 4 из 5 позиций</td></tr>
+<tr><td>Русский: часть 1 целиком</td><td>незачёт</td><td class="k">≥ 65 % верных</td></tr>
+<tr><td>Математика: №1–12</td><td>52 б.</td><td class="k">≥ 10 из 12</td></tr>
+<tr><td>Физика: формулы (часть А)</td><td>56 б.</td><td class="k">20 из 20</td></tr>
+<tr><td>Физика: задачи (часть Б)</td><td>—</td><td class="k">≥ 20 из 24</td></tr></table></div>
+<div class="box" style="flex:1"><h3><span class="n">↻</span>Повторение плакатов (● — повторить в разминке)</h3>
+<table class="small" style="text-align:center"><tr><th style="text-align:left">Раздел</th><th>Д1</th><th>Д2</th><th>Д3</th><th>Д4</th><th>Д5</th></tr>
+<tr><td style="text-align:left">РУС 16, 18</td><td>●</td><td>●</td><td></td><td>●</td><td>●</td></tr>
+<tr><td style="text-align:left">РУС 17, 19, 20, 21</td><td></td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td style="text-align:left">РУС 22: тропы и фигуры</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td style="text-align:left">РУС 4–15</td><td></td><td>●</td><td>●</td><td>●</td><td></td></tr>
+<tr><td style="text-align:left">МАТ тригонометрия, производная</td><td></td><td></td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td style="text-align:left">ФИЗ механика → остальное</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr></table></div>
+</div>
+</section>
+
+<!-- ============ СТР 10. ПЛАН 2: ПРОГРЕСС ============ -->
+<section class="page pln" style="--fs:8pt">
+<div class="hdr"><div class="tag">ПЛАН</div><div class="ttl"><b>Прогресс, ошибки, баллы и достижения</b><span>Заполняй каждый вечер ручкой. Повесь рядом с плакатами.</span></div><div class="pg">стр. 10 / 10</div></div>
+
+<div class="box"><h3><span class="n">1</span>Таблица ежедневного прогресса</h3>
+<table class="grid"><tr><th>День</th><th>Разминка<br>(1)</th><th>Русский<br>(3)</th><th>Математика<br>(2)</th><th>Физика<br>(2)</th><th>Контроль<br>(до 5)</th><th>Ошибок<br>за день</th><th>Исправлено<br>из журнала</th><th>Баллы<br>дня</th><th>Сумма</th><th>Самочувствие<br>1–5</th></tr>
+<tr><td>1 · 26.11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2 · 27.11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3 · 28.11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>4 · 29.11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>5 · 30.11</td><td colspan="5" style="text-align:center">итоговая: рус ___/26 + мат ___/12 + физ ___/30</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+
+<div class="row">
+<div class="box" style="flex:1.05"><h3><span class="n">2</span>Система баллов</h3>
+<table class="pts small">
+<tr><td>Разминка выполнена</td><td class="k">+1</td></tr>
+<tr><td>Блок «Русский» выполнен полностью</td><td class="k">+3</td></tr>
+<tr><td>Блок «Математика» / «Физика»</td><td class="k">+2 / +2</td></tr>
+<tr><td>Контроль дня: ≥ 80 % / 100 %</td><td class="k">+3 / +5</td></tr>
+<tr><td>Ошибка из журнала перерешана верно</td><td class="k">+1</td></tr>
+<tr><td>Итоговая (день 5): каждое верное задание русского и математики; каждые 2 верных по физике</td><td class="k">+1</td></tr>
+<tr><td>Блок пропущен без причины</td><td class="k">−2</td></tr></table>
+<p class="small"><b>Уровни (сумма за 5 дней):</b> до 25 — «Старт» · 26–45 — «Рабочий ритм» · 46–65 — «Уверенная база» · 66+ — «Готов к очному».</p></div>
+<div class="box" style="flex:1"><h3><span class="n">3</span>Достижения (отметь, когда получишь)</h3>
+<p><span class="cb"></span><b>Запятая-снайпер:</b> 10 заданий №16–21 подряд без ошибок</p>
+<p><span class="cb"></span><b>Мастер 22:</b> 3 задания №22 подряд на 5/5</p>
+<p><span class="cb"></span><b>Нормативщик:</b> №4–8 тренажёра без ошибок</p>
+<p><span class="cb"></span><b>Орфограф:</b> №9–15 тренажёра ≥ 6/7</p>
+<p><span class="cb"></span><b>Первая часть:</b> математика №1–12 ≥ 10/12 на итоговой</p>
+<p><span class="cb"></span><b>Тригонометр:</b> таблица и формулы приведения без ошибок</p>
+<p><span class="cb"></span><b>Формулист:</b> физика, часть А — 20/20</p>
+<p><span class="cb"></span><b>Без пропусков:</b> 5 дней из 5, все блоки</p>
+<p><span class="cb"></span><b>Работа над ошибками:</b> 15+ ошибок перерешаны</p></div>
+</div>
+
+<div class="box"><h3><span class="n">4</span>Журнал ошибок (главный инструмент: перерешивай через день)</h3>
+<table class="grid"><tr><th style="width:9%">Дата</th><th style="width:11%">Предмет, №</th><th style="width:28%">Что сделал неверно</th><th style="width:30%">Правило или формула (своими словами)</th><th style="width:11%">Тип*</th><th style="width:11%">Перерешал ✓</th></tr>
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class="tiny">* Тип: <b>П</b> — не знал правило / формулу · <b>В</b> — вычисление · <b>Н</b> — невнимательность · <b>У</b> — не понял условие.</p></div>
+
+<div class="row">
+<div class="box" style="flex:1"><h3><span class="n">5</span>Мини-контрольные: счёт по предметам</h3>
+<table class="small"><tr><th></th><th>Старт (день 1)</th><th>Контр. №1</th><th>Контр. №2</th><th>Итог (день 5)</th></tr>
+<tr><td>Рус: пунктуация 16–21</td><td>__ / 6</td><td>__ / 12</td><td>__ / 6</td><td>__ / 6</td></tr>
+<tr><td>Рус: №22</td><td>__ / 5</td><td>—</td><td>__ / 1</td><td>__ / 5</td></tr>
+<tr><td>Мат: часть 1</td><td>__ / 34</td><td>—</td><td>__ / 6</td><td>__ / 12</td></tr>
+<tr><td>Физ: формулы</td><td>__ / 20</td><td>__ / 20</td><td>—</td><td>__ / 20</td></tr></table>
+<p class="tiny">«Старт» — первый проход тренажёров (стр. 4–8) в день, когда их решаешь.</p></div>
+<div class="box" style="flex:1"><h3><span class="n">6</span>К 1 декабря: топ-5 тем для учителя</h3>
+<p>1. ______________________________________</p><p>2. ______________________________________</p><p>3. ______________________________________</p><p>4. ______________________________________</p><p>5. ______________________________________</p>
+<p class="small"><b>После 1.12:</b> каждый день 10 мин по плакату + 10 заданий №16–22 + 5 задач части 1 математики + журнал ошибок.</p></div>
+</div>
+<div class="note">Все задания тренажёров авторские: составлены по типам и прототипам открытого банка ФИПИ, с изменёнными данными, и не являются дословными копиями банка. Цитаты в №22 с указанием автора подлинные, остальные фрагменты авторские. Нумерация дана по формату ЕГЭ 2025–2026; перед экзаменом сверь её с демоверсией ФИПИ 2027.</div>
+</section>
+</body></html>
