@@ -41,9 +41,17 @@ def graph(f, xr, yr, u=11, line=None, pts=(), x0=None, label="y = f(x)"):
 g1 = graph(lambda x: 3 * x * x / 16 - 1, (-3, 7), (-3, 6), line=lambda x: 1.5 * x - 4, x0=4, u=15)
 g2 = graph(lambda x: x * x - 4 * x + 3, (-2, 6), (-2, 5), pts=[(0, 3), (1, 0), (2, -1), (3, 0), (4, 3)], u=15)
 
-html = (D / "src.html").read_text(encoding="utf-8").replace("<!--G1-->", g1).replace("<!--G2-->", g2)
-out = D / "ege2027.html"
-out.write_text(html, encoding="utf-8")
-subprocess.run(["node", str(D / "render.js")], check=True)
-pdf = D / "EGE-2027-intensiv.pdf"
-print(subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout)
+for src, html_out, pdf in [("src.html", "ege2027.html", "EGE-2027-intensiv.pdf"), ("src-dop.html", "ege2027-dop.html", "EGE-2027-dop-praktika.pdf")]:
+    src_p = D / src
+    if not src_p.exists():
+        continue
+    h = src_p.read_text(encoding="utf-8")
+    if h.startswith("<!--HEAD-->"):
+        main = (D / "src.html").read_text(encoding="utf-8")
+        head = main[:main.index("<body>") + 6].replace("ЕГЭ 2027 — интенсив", "ЕГЭ 2027 — доп. практика")
+        h = head + h[len("<!--HEAD-->"):]
+    (D / html_out).write_text(h.replace("<!--G1-->", g1).replace("<!--G2-->", g2), encoding="utf-8")
+    print("==", pdf)
+    subprocess.run(["node", str(D / "render.js"), str(D / html_out), str(D / pdf)], check=True)
+    info = subprocess.run(["pdfinfo", str(D / pdf)], capture_output=True, text=True).stdout
+    print([l for l in info.splitlines() if l.startswith("Pages")])
